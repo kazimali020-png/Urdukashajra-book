@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>اردو کا شجرہ — رائے کاظم علی کھرل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-cream: #FAF8F3;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F2EFE6;
+    --primary-green: #0F4C3A;
+    --primary-green-light: #1B6B52;
+    --primary-green-pale: #E8F3EF;
+    --accent-gold: #C59B27;
+    --accent-gold-light: #F9F2DC;
+    --text-main: #1C2522;
+    --text-muted: #52615C;
+    --border-color: #E2DDD0;
+    --shadow-sm: 0 2px 8px rgba(15, 76, 58, 0.06);
+    --shadow-md: 0 6px 20px rgba(15, 76, 58, 0.10);
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif;
+    --font-ui: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', sans-serif;
+    --reader-font-size: 20px;
+  }
+
+  body.theme-dark {
+    --bg-cream: #111816;
+    --bg-card: #1A2421;
+    --bg-subtle: #222F2B;
+    --primary-green: #2A9D7A;
+    --primary-green-light: #38B891;
+    --primary-green-pale: #19382E;
+    --accent-gold: #E0B646;
+    --accent-gold-light: #332B14;
+    --text-main: #EAEFED;
+    --text-muted: #9EB0AA;
+    --border-color: #2D3D38;
+  }
+
+  body.theme-sepia {
+    --bg-cream: #F4ECD8;
+    --bg-card: #FAF4E6;
+    --bg-subtle: #EAE0C8;
+    --primary-green: #2C5E43;
+    --primary-green-light: #3B7A58;
+    --primary-green-pale: #E2ECE4;
+    --accent-gold: #B0841E;
+    --accent-gold-light: #EFE3C4;
+    --text-main: #3B2F22;
+    --text-muted: #6E5D4B;
+    --border-color: #DCD0B6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-urdu);
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    direction: rtl;
+    text-align: right;
+    line-height: 2.2;
+    padding-bottom: 84px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, #0B3B2D 0%, #145A45 100%);
+    color: #FFFFFF;
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent-gold);
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid var(--accent-gold);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .brand-titles h1 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #FFFFFF;
+  }
+
+  .brand-titles span {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: #E8D28A;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: var(--accent-gold);
+    color: #0B3B2D;
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .view-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Card on Home */
+  .hero-banner {
+    background: linear-gradient(145deg, #0F4C3A 0%, #196850 100%);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(197, 155, 39, 0.4);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+  }
+
+  .hero-banner::before {
+    content: "🌳";
+    position: absolute;
+    left: -10px;
+    bottom: -20px;
+    font-size: 130px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(197, 155, 39, 0.22);
+    border: 1px solid var(--accent-gold);
+    color: #F7E3A1;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    color: #E2F1EC;
+    margin-bottom: 10px;
+  }
+
+  .hero-tagline {
+    font-size: 14px;
+    color: #F5DC93;
+    background: rgba(0,0,0,0.2);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .hero-author {
+    font-size: 15px;
+    color: #FFFFFF;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Quick Action Grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 520px) {
+    .quick-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .quick-btn {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-main);
+    font-family: var(--font-urdu);
+  }
+
+  .quick-btn:hover {
+    border-color: var(--primary-green);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .quick-btn .q-icon {
+    font-size: 24px;
+    background: var(--primary-green-pale);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quick-btn .q-label {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Cards & Sections */
+  .section-heading {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin: 20px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-right: 4px solid var(--accent-gold);
+    padding-right: 10px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-gold));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--primary-green);
+    padding: 6px 14px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-urdu);
+  }
+
+  .chip:hover, .chip.active {
+    background: var(--primary-green);
+    color: #fff;
+    border-color: var(--primary-green);
+  }
+
+  .btn-primary {
+    background: var(--primary-green);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: var(--font-urdu);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-green-light);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #C59B27 0%, #A88018 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: var(--font-urdu);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary-green);
+    border: 1.5px solid var(--primary-green);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-family: var(--font-urdu);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Interactive Shajra Tree */
+  .shajra-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+  }
+
+  .shajra-viewport {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    overflow: auto;
+    max-height: 68vh;
+    position: relative;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .tree-zoom-wrapper {
+    transform-origin: top right;
+    transition: transform 0.2s ease;
+    min-width: 100%;
+  }
+
+  .tree-root-box {
+    background: linear-gradient(135deg, #0F4C3A, #1B6B52);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--accent-gold);
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+
+  .tree-ul {
+    list-style: none;
+    padding-right: 22px;
+    border-right: 2px dashed var(--accent-gold);
+    margin-right: 14px;
+  }
+
+  .tree-li {
+    margin: 8px 0;
+    position: relative;
+  }
+
+  .tree-li::before {
+    content: "";
+    position: absolute;
+    right: -22px;
+    top: 22px;
+    width: 18px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+
+  .tree-node-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tree-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--primary-green);
+    background: var(--primary-green-pale);
+    color: var(--primary-green);
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .tree-toggle.leaf {
+    border-color: var(--accent-gold);
+    background: var(--accent-gold-light);
+    color: var(--accent-gold);
+    cursor: default;
+  }
+
+  .tree-label {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tree-label:hover {
+    background: var(--primary-green-pale);
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+  }
+
+  .tree-label.level-1 {
+    background: var(--primary-green-pale);
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .tree-children {
+    display: none;
+    margin-top: 6px;
+  }
+
+  .tree-children.open {
+    display: block;
+  }
+
+  /* Node Detail Modal / Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 20, 0.65);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .node-drawer {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 760px;
+    max-height: 86vh;
+    border-radius: 24px 24px 0 0;
+    padding: 22px 20px 30px;
+    overflow-y: auto;
+    border-top: 4px solid var(--accent-gold);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+    animation: slideUp 0.25s ease;
+  }
+
+  @media (min-width: 768px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .node-drawer {
+      border-radius: 20px;
+    }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .breadcrumb span {
+    cursor: pointer;
+    color: var(--primary-green);
+    font-weight: 600;
+  }
+
+  .example-box {
+    background: var(--accent-gold-light);
+    border-right: 4px solid var(--accent-gold);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 16px;
+  }
+
+  /* Book Reader */
+  .reader-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: 14px;
+  }
+
+  .reader-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    font-size: var(--reader-font-size);
+    line-height: 2.35;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .reader-content h2 {
+    color: var(--primary-green);
+    font-size: 1.35em;
+    border-bottom: 2px solid var(--accent-gold);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .reader-content h3 {
+    color: var(--primary-green-light);
+    font-size: 1.15em;
+    margin: 18px 0 8px;
+  }
+
+  .reader-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.9em;
+  }
+
+  .reader-table th, .reader-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: right;
+  }
+
+  .reader-table th {
+    background: var(--primary-green-pale);
+    color: var(--primary-green);
+  }
+
+  .highlight-mark {
+    background-color: #FFF099;
+    color: #1C2522;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  body.fullscreen-reader .app-header,
+  body.fullscreen-reader .bottom-nav {
+    display: none !important;
+  }
+  body.fullscreen-reader {
+    padding-bottom: 20px;
+  }
+
+  /* MCQ Quiz */
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-family: var(--font-urdu);
+    font-size: 17px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--primary-green);
+    background: var(--primary-green-pale);
+  }
+
+  .quiz-option.correct {
+    background: #D7F5E8;
+    border-color: #137A55;
+    color: #0B4A33;
+    font-weight: 700;
+  }
+
+  .quiz-option.wrong {
+    background: #FDE2E2;
+    border-color: #C53030;
+    color: #742A2A;
+  }
+
+  /* Search Input */
+  .search-box {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-family: var(--font-urdu);
+    border: 2px solid var(--primary-green);
+    border-radius: 14px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    margin-bottom: 14px;
+    outline: none;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-top: 1.5px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px 8px;
+    z-index: 150;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-urdu);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .nav-item.active {
+    color: var(--primary-green);
+    background: var(--primary-green-pale);
+  }
+
+  /* Top Desktop Sub-nav */
+  .top-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .badge-awwaleen { background: #E3F2FD; color: #0D47A1; }
+  .badge-qadeem { background: #E8F5E9; color: #1B5E20; }
+  .badge-mustanad { background: #FFF8E1; color: #F57F17; }
+  .badge-disputed { background: #FFEBEE; color: #B71C1C; }
+
+  textarea.note-area {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-family: var(--font-urdu);
+    font-size: 16px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-brand" onclick="navigateTo('home')">
+      <div class="brand-emblem">🌳</div>
+      <div class="brand-titles">
+        <h1>اردو کا شجرہ</h1>
+        <span>Urdu Ka Shajra • رائے کاظم علی کھرل</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" title="تلاش کریں" onclick="navigateTo('search')">🔍</button>
+      <button class="icon-btn" title="محفوظ شدہ" onclick="navigateTo('bookmarks')">🔖</button>
+      <button class="icon-btn" title="تھیم تبدیل کریں" onclick="cycleTheme()">🌓</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Top Quick Navigation Strip -->
+    <div class="top-tabs">
+      <button class="chip active" data-nav="home" onclick="navigateTo('home')">🏠 ہوم</button>
+      <button class="chip" data-nav="shajra" onclick="navigateTo('shajra')">🌳 مکمل شجرہ</button>
+      <button class="chip" data-nav="book" onclick="navigateTo('book')">📖 کتاب</button>
+      <button class="chip" data-nav="history" onclick="navigateTo('history')">🏛️ تاریخِ اردو</button>
+      <button class="chip" data-nav="mcqs" onclick="navigateTo('mcqs')">📝 MCQs</button>
+      <button class="chip" data-nav="sample" onclick="navigateTo('sample')">🎁 مفت نمونہ</button>
+      <button class="chip" data-nav="bookmarks" onclick="navigateTo('bookmarks')">🔖 بک مارکس</button>
+      <button class="chip" data-nav="about" onclick="navigateTo('about')">ℹ️ تعارف و ترتیب</button>
+    </div>
+
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-badge">انٹرایکٹو تعلیمی نظام • Urdu Grammar & Literature Tree</div>
+        <h2 class="hero-title">اردو کا شجرہ</h2>
+        <p class="hero-subtitle">"اردو زبان و ادب کو شاخ در شاخ سمجھنے کا منفرد نظام"</p>
+        <div class="hero-tagline">✨ اردو کو صرف پڑھیں نہیں — اس کا پورا شجر سمجھیں۔</div>
+        <div class="hero-author">
+          <span>✍️ مصنف: <strong>رائے کاظم علی کھرل</strong></span>
+          <button class="btn-gold" onclick="navigateTo('shajra')">🌳 شجرہ کھولیں</button>
+        </div>
+      </div>
+
+      <!-- Main Home Buttons -->
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="navigateTo('book')">
+          <span class="q-icon">📖</span>
+          <span class="q-label">کتاب پڑھیں</span>
+        </button>
+        <button class="quick-btn" onclick="navigateTo('shajra')">
+          <span class="q-icon">🌳</span>
+          <span class="q-label">مکمل شجرہ</span>
+        </button>
+        <button class="quick-btn" onclick="navigateTo('mcqs')">
+          <span class="q-icon">📝</span>
+          <span class="q-label">MCQs ٹیسٹ</span>
+        </button>
+        <button class="quick-btn" onclick="navigateTo('search')">
+          <span class="q-icon">🔍</span>
+          <span class="q-label">تلاش کریں</span>
+        </button>
+        <button class="quick-btn" onclick="navigateTo('bookmarks')">
+          <span class="q-icon">🔖</span>
+          <span class="q-label">محفوظ شدہ صفحات</span>
+        </button>
+        <button class="quick-btn" onclick="navigateTo('shajra')">
+          <span class="q-icon">📚</span>
+          <span class="q-label">موضوعات</span>
+        </button>
+      </div>
+
+      <!-- Continue Reading -->
+      <div class="section-heading">
+        <span>📌 مطالعہ جاری رکھیں (Continue Reading)</span>
+        <span id="home-progress-text" style="font-size:14px;">0% مکمل</span>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong id="continue-chapter-title" style="font-size:17px;">باب اول: علمِ ہجا</strong>
+            <p id="continue-chapter-desc" style="font-size:14px; color:var(--text-muted);">حروفِ تہجی، مفرد اور مرکب حروف کی ساخت اور تلفظ</p>
+          </div>
+          <button class="btn-primary" onclick="resumeReading()">مطالعہ جاری رکھیں ⬅️</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="home-progress-bar" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Popular Topics -->
+      <div class="section-heading">
+        <span>🔥 مقبول موضوعات (Popular Topics)</span>
+      </div>
+      <div class="card">
+        <div class="topic-chips">
+          <button class="chip" onclick="openNodeById('ism_marifa')">اسمِ معرفہ کی اقسام</button>
+          <button class="chip" onclick="openNodeById('kalma')">کلمہ (اسم، فعل، حرف)</button>
+          <button class="chip" onclick="openNodeById('tashbeeh')">تشبیہ و ارکانِ تشبیہ</button>
+          <button class="chip" onclick="openNodeById('istiara')">استعارہ</button>
+          <button class="chip" onclick="openNodeById('talmeeh')">صنعتِ تلمیح</button>
+          <button class="chip" onclick="openNodeById('ilm_urooz')">علمِ عروض (۱۹ بحور)</button>
+          <button class="chip" onclick="openNodeById('rumooz')">رموزِ اوقاف</button>
+          <button class="chip" onclick="openNodeById('muhawara')">روزمرہ، محاورہ و ضرب الامثال</button>
+          <button class="chip" onclick="navigateTo('history')">تاریخِ اردو زبان و ادب</button>
+        </div>
+      </div>
+
+      <!-- Featured Chapter & Free Sample -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+        <div class="card">
+          <div style="color:var(--accent-gold); font-weight:700; font-size:14px;">⭐ نمایاں باب (Featured Chapter)</div>
+          <h3 style="font-size:18px; margin:4px 0;">علمِ صرف اور اسمِ معرفہ کا شجرہ</h3>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">کلمہ کی اقسام، اسم کی سات جہات اور اسمِ معرفہ کی تمام ذیلی شاخوں کا جامع نقشہ۔</p>
+          <button class="btn-outline" onclick="openChapterById('ch_sarf')">باب کھولیں</button>
+        </div>
+
+        <div class="card" style="background: var(--primary-green-pale);">
+          <div style="color:var(--primary-green); font-weight:700; font-size:14px;">🎁 مفت نمونہ (Free Sample)</div>
+          <h3 style="font-size:18px; margin:4px 0;">منتخب ابواب و شجرہ جات</h3>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">کتاب کے منتخب صفحات اور تعارفی شجرہ جات کا مفت مطالعہ کریں۔</p>
+          <button class="btn-primary" onclick="navigateTo('sample')">مفت نمونہ دیکھیں</button>
+        </div>
+      </div>
+
+      <!-- About the Book Summary -->
+      <div class="section-heading">
+        <span>📘 کتاب کے بارے میں</span>
+      </div>
+      <div class="card">
+        <p style="font-size:16px;">
+          <strong>"اردو کا شجرہ"</strong> (رائے کاظم علی کھرل) اردو قواعد و انشاء، علمِ بیان و بدیع، علمِ عروض اور تاریخِ ادب کو رٹنے کے بجائے ایک مربوط <strong>شجرہ (Tree System)</strong> کی صورت میں پیش کرتی ہے تاکہ ہر طالبِ علم، استاد اور محقق تصور سے تصور کے باہمی ربط کو آسانی سے سمجھ سکے۔
+        </p>
+        <div style="margin-top:12px;">
+          <button class="btn-outline" onclick="navigateTo('about')">مکمل تعارف پڑھیں</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE MASTER SHAJRA ==================== -->
+    <section id="view-shajra" class="view-section">
+      <div class="section-heading">
+        <span>🌳 انٹرایکٹو ماسٹر شجرہ (اردو زبان و ادب)</span>
+      </div>
+
+      <div class="shajra-controls">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-primary" style="padding:6px 12px; font-size:13px;" onclick="expandAllTree()">➕ سب کھولیں</button>
+          <button class="btn-outline" style="padding:6px 12px; font-size:13px;" onclick="collapseAllTree()">➖ سب سمیٹیں</button>
+          <button class="btn-outline" style="padding:6px 12px; font-size:13px;" onclick="openQuickPath()">⚡ اسمِ معرفہ تک رسائی</button>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="chip" onclick="zoomTree(-0.1)">🔍-</button>
+          <span id="zoom-level" style="font-family:var(--font-ui); font-size:13px; font-weight:bold;">100%</span>
+          <button class="chip" onclick="zoomTree(0.1)">🔍+</button>
+        </div>
+      </div>
+
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+        💡 کسی بھی شاخ کے <strong>+</strong> بٹن پر کلک کر کے ذیلی شاخیں کھولیں، اور کسی بھی نام پر کلک کر کے اس کی <strong>تعریف، مثالیں اور کتاب کا حوالہ</strong> دیکھیں۔
+      </p>
+
+      <div class="shajra-viewport">
+        <div class="tree-zoom-wrapper" id="tree-zoom-wrapper">
+          <div class="tree-root-box" onclick="openNodeModal('root')">
+            <span>🌳</span>
+            <span>اردو زبان و ادب (اصل جڑ)</span>
+          </div>
+          <div id="master-tree-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BOOK READER ==================== -->
+    <section id="view-book" class="view-section">
+      <div class="section-heading">
+        <span>📖 کتاب خوان (Book Reader)</span>
+        <span id="reader-progress-badge" style="font-size:14px; color:var(--accent-gold);">باب 1 / 11</span>
+      </div>
+
+      <!-- Reader Controls -->
+      <div class="reader-toolbar">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <select id="chapter-select" onchange="selectChapter(this.value)" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border-color); font-family:var(--font-urdu); font-size:15px; background:var(--bg-subtle); color:var(--text-main); max-width:230px;"></select>
+          <button class="chip" onclick="changeFontSize(-2)" title="فونٹ چھوٹا کریں">ا-</button>
+          <button class="chip" onclick="changeFontSize(2)" title="فونٹ بڑا کریں">ا+</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="chip" onclick="setTheme('light')" title="روشن موڈ">☀️</button>
+          <button class="chip" onclick="setTheme('sepia')" title="سیپیا موڈ">📜</button>
+          <button class="chip" onclick="setTheme('dark')" title="تاریک موڈ">🌙</button>
+          <button class="chip" id="btn-bookmark-chapter" onclick="toggleBookmarkCurrentChapter()">🔖 محفوظ کریں</button>
+          <button class="chip" onclick="toggleFullScreenReader()">⛶ فل اسکرین</button>
+        </div>
+      </div>
+
+      <!-- Search within Book & Highlight -->
+      <div class="card" style="padding:12px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="in-book-search" placeholder="اس باب میں لفظ تلاش کریں یا نمایاں (Highlight) کریں..." style="flex:1; min-width:200px; padding:8px 12px; border-radius:10px; border:1px solid var(--border-color); font-family:var(--font-urdu); font-size:15px; background:var(--bg-subtle); color:var(--text-main);">
+          <button class="btn-primary" style="padding:8px 14px;" onclick="highlightInBook()">🖍️ نمایاں کریں</button>
+          <button class="btn-outline" style="padding:8px 12px;" onclick="clearBookHighlight()">صاف کریں</button>
+        </div>
+      </div>
+
+      <!-- Chapter Content Area -->
+      <article class="reader-content" id="reader-article"></article>
+
+      <!-- Personal Notes for Chapter -->
+      <div class="card" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>📝 اس باب کے ذاتی نوٹس (Notes)</strong>
+          <button class="btn-primary" style="padding:6px 14px; font-size:13px;" onclick="saveChapterNote()">نوٹ محفوظ کریں</button>
+        </div>
+        <textarea id="chapter-note-input" class="note-area" placeholder="یہاں اپنے مطالعاتی نوٹس تحریر کریں..."></textarea>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px;">
+        <button class="btn-outline" id="btn-prev-chapter" onclick="prevChapter()">➡️ پچھلا باب</button>
+        <button class="btn-primary" id="btn-next-chapter" onclick="nextChapter()">اگلا باب ⬅️</button>
+      </div>
+
+      <!-- Recently Viewed -->
+      <div class="section-heading">
+        <span>🕒 حال ہی میں دیکھے گئے ابواب</span>
+      </div>
+      <div class="topic-chips" id="recently-viewed-list"></div>
+    </section>
+
+    <!-- ==================== 4. HISTORY OF URDU ==================== -->
+    <section id="view-history" class="view-section">
+      <div class="section-heading">
+        <span>🏛️ تاریخِ اردو زبان و ادب</span>
+      </div>
+
+      <div class="card" style="background:var(--accent-gold-light); border-color:var(--accent-gold);">
+        <strong>📌 تحقیقی اصول (اولین و مستند روایات کی تفریق):</strong>
+        <p style="font-size:15px; margin-top:4px;">
+          تاریخِ ادب میں "پہلے" یا "اولین" کے دعاوی کو چار واضح درجات میں تقسیم کیا گیا ہے تاکہ غیر مصدقہ روایات کو حتمی حقیقت کے طور پر پیش نہ کیا جائے:
+        </p>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="badge-tag badge-awwaleen">اولین (مشهور روایت)</span>
+          <span class="badge-tag badge-qadeem">قدیم ترین محفوظ مثال</span>
+          <span class="badge-tag badge-mustanad">مستند مثال</span>
+          <span class="badge-tag badge-disputed">مختلف فیہ / متنازع دعویٰ</span>
+        </div>
+      </div>
+
+      <div id="history-sections-container"></div>
+    </section>
+
+    <!-- ==================== 5. MCQ SYSTEM ==================== -->
+    <section id="view-mcqs" class="view-section">
+      <div class="section-heading">
+        <span>📝 انٹرایکٹو MCQs ٹیسٹ سسٹم</span>
+      </div>
+
+      <!-- Quiz Setup -->
+      <div id="quiz-setup-card" class="card">
+        <h3 style="margin-bottom:10px; color:var(--primary-green);">اپنے ٹیسٹ کا انتخاب کریں</h3>
+        
+        <label style="display:block; font-weight:700; margin-bottom:6px;">1. زمرہ / باب منتخب کریں:</label>
+        <select id="mcq-category-select" style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border-color); font-family:var(--font-urdu); font-size:16px; background:var(--bg-subtle); color:var(--text-main); margin-bottom:14px;">
+          <option value="all">تمام موضوعات (مجموعی ٹیسٹ / Random)</option>
+          <option value="علمِ ہجا">علمِ ہجا</option>
+          <option value="علمِ صرف">علمِ صرف (کلمہ، اسم، فعل، حرف، اسمِ معرفہ)</option>
+          <option value="علمِ نحو">علمِ نحو</option>
+          <option value="علمِ بیان">علمِ بیان (تشبیہ، استعارہ، مجازِ مرسل، کنایہ)</option>
+          <option value="علمِ بدیع">علمِ بدیع (صنائع لفظی و معنوی، تلمیح)</option>
+          <option value="علمِ عروض">علمِ عروض (۱۹ بحور)</option>
+          <option value="اعراب">اعراب</option>
+          <option value="رموزِ اوقاف">رموزِ اوقاف</option>
+          <option value="روزمرہ، محاورہ اور ضرب الامثال">روزمرہ، محاورہ اور ضرب الامثال</option>
+          <option value="اردو نظم و نثر">اردو نظم و نثر</option>
+          <option value="تاریخِ اردو زبان و ادب">تاریخِ اردو زبان و ادب</option>
+        </select>
+
+        <label style="display:block; font-weight:700; margin-bottom:6px;">2. سوالات کی تعداد / موڈ:</label>
+        <div class="topic-chips" style="margin-bottom:16px;">
+          <button class="chip active" id="mode-10" onclick="setQuizLimit(10)">10 سوالات</button>
+          <button class="chip" id="mode-20" onclick="setQuizLimit(20)">20 سوالات</button>
+          <button class="chip" id="mode-all" onclick="setQuizLimit(999)">مکمل ٹیسٹ (Full Test)</button>
+        </div>
+
+        <button class="btn-primary" onclick="startQuiz()">🚀 ٹیسٹ شروع کریں</button>
+      </div>
+
+      <!-- Active Quiz Container -->
+      <div id="quiz-active-card" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+          <span id="quiz-progress-label" style="font-weight:700; color:var(--primary-green);">سوال 1 از 10</span>
+          <span id="quiz-category-badge" class="badge-tag badge-qadeem">علمِ صرف</span>
+          <button class="chip" style="padding:3px 10px; font-size:13px;" onclick="bookmarkCurrentMCQ()">🔖 سوال محفوظ کریں</button>
+        </div>
+
+        <h3 id="quiz-question-text" style="font-size:20px; margin-bottom:16px; line-height:2;"></h3>
+
+        <div id="quiz-options-list"></div>
+
+        <div id="quiz-feedback-box" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--bg-subtle);">
+          <div id="quiz-feedback-status" style="font-weight:700; font-size:17px; margin-bottom:4px;"></div>
+          <div id="quiz-feedback-explanation" style="font-size:15px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <button class="btn-outline" onclick="quitQuiz()">ٹیسٹ ختم کریں</button>
+          <button class="btn-primary" id="btn-next-question" style="display:none;" onclick="nextQuestion()">اگلا سوال ⬅️</button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Container -->
+      <div id="quiz-result-card" class="card" style="display:none; text-align:center;">
+        <div style="font-size:48px;">🏆</div>
+        <h3 style="font-size:24px; color:var(--primary-green);">ٹیسٹ مکمل ہو گیا!</h3>
+        <p id="quiz-score-summary" style="font-size:20px; font-weight:700; margin:10px 0;"></p>
+        <p id="quiz-percentage-summary" style="font-size:18px; color:var(--accent-gold); font-weight:700; margin-bottom:18px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="startQuiz()">🔄 دوبارہ کوشش کریں (Retry)</button>
+          <button class="btn-outline" onclick="quitQuiz()">نیا موضوع منتخب کریں</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SEARCH ==================== -->
+    <section id="view-search" class="view-section">
+      <div class="section-heading">
+        <span>🔍 جامع تلاش (Search)</span>
+      </div>
+      <input type="text" id="global-search-input" class="search-box" placeholder="اردو اصطلاح تلاش کریں: مثلاً اسم معرفہ، تشبیہ، تلمیح، بحور، اعراب، محاورہ..." oninput="performGlobalSearch(this.value)">
+      
+      <div class="topic-chips" style="margin-bottom:16px;">
+        <button class="chip" onclick="quickSearch('اسم معرفہ')">اسم معرفہ</button>
+        <button class="chip" onclick="quickSearch('تشبیہ')">تشبیہ</button>
+        <button class="chip" onclick="quickSearch('استعارہ')">استعارہ</button>
+        <button class="chip" onclick="quickSearch('تلمیح')">تلمیح</button>
+        <button class="chip" onclick="quickSearch('بحر')">بحور</button>
+        <button class="chip" onclick="quickSearch('اعراب')">اعراب</button>
+        <button class="chip" onclick="quickSearch('رموز')">رموزِ اوقاف</button>
+        <button class="chip" onclick="quickSearch('محاورہ')">محاورہ</button>
+        <button class="chip" onclick="quickSearch('ضرب المثل')">ضرب المثل</button>
+      </div>
+
+      <div id="search-results-container"></div>
+    </section>
+
+    <!-- ==================== 7. BOOKMARKS ==================== -->
+    <section id="view-bookmarks" class="view-section">
+      <div class="section-heading">
+        <span>🔖 محفوظ شدہ صفحات و شاخیں (Bookmarks)</span>
+      </div>
+      <div id="bookmarks-list-container"></div>
+    </section>
+
+    <!-- ==================== 8. FREE SAMPLE ==================== -->
+    <section id="view-sample" class="view-section">
+      <div class="section-heading">
+        <span>🎁 مفت نمونہ (Free Sample)</span>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg, #0F4C3A, #1B6B52); color:#fff;">
+        <h3 style="font-size:21px; margin-bottom:6px;">کتاب "اردو کا شجرہ" کا منتخب مفت حصہ</h3>
+        <p style="font-size:15px; color:#E3F1EC; margin-bottom:14px;">
+          قارئین و طلبہ کی سہولت کے لیے کتاب کے اہم ابتدائی حصے، علمِ صرف کا شجرہ اور علمِ بیان کی منتخب شاخیں یہاں مفت مطالعہ کے لیے پیش کی گئی ہیں۔
+        </p>
+        <div id="purchase-cta-wrapper"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--primary-green);">نمونہ 1: شجرہ نظام کی افادیت</h3>
+        <p>
+          روایتی قواعد کی کتابوں میں تعریفیں بکھری ہوتی ہیں جس سے طالبِ علم یہ نہیں جان پاتا کہ ایک اصطلاح کس بڑی شاخ سے نکلی ہے۔ "اردو کا شجرہ" میں ہر تصور کو ایک درخت کی جڑ، تنے، شاخ اور پتے کی طرح جوڑا گیا ہے۔
+        </p>
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:14px 0;">
+        <h3 style="color:var(--primary-green);">نمونہ 2: علمِ صرف — کلمہ اور اسمِ معرفہ کی شاخیں</h3>
+        <p>
+          کلمہ کی تین بنیادی شاخیں ہیں: <strong>اسم، فعل، حرف</strong>۔ پھر اسم کو سات مختلف پہلوؤں (بناوٹ، معنی، جنس، عدد، صفت، معرفہ، نکرہ) سے پرکھا جاتا ہے۔ اسمِ معرفہ کی چار بنیادی قسمیں ہیں: <strong>اسمِ عَلَم، اسمِ ضمیر، اسمِ اشارہ، اسمِ موصول</strong>۔
+        </p>
+        <div style="margin-top:12px;">
+          <button class="btn-primary" onclick="openQuickPath()">🌳 شجرہ میں اسمِ معرفہ دیکھیں</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ABOUT & CONTENT ADMIN ==================== -->
+    <section id="view-about" class="view-section">
+      <div class="section-heading">
+        <span>📘 کتاب کے بارے میں</span>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--primary-green); font-size:20px;">اردو کا شجرہ</h3>
+        <div style="font-family:var(--font-ui); color:var(--accent-gold); font-weight:700; margin-bottom:8px;">Urdu Grammar & Literature Through a Tree System</div>
+        <p>
+          یہ کتاب اور انٹرایکٹو ایپ اردو قواعد (ہجا، صرف، نحو)، علمِ بیان، علمِ بدیع، علمِ عروض، اعراب، رموزِ اوقاف، روزمرہ و محاورات، اصنافِ نظم و نثر اور تاریخِ اردو زبان و ادب کو ایک مربوط <strong>شجرہ (Hierarchical Tree)</strong> کی صورت میں پیش کرتی ہے تاکہ طلبہ، اساتذہ، محققین اور مقابلہ جاتی امتحانات (PPSC, FPSC, NTS, CSS, PMS) کے امیدوار رٹنے کے بجائے تصورات کے باہمی تعلق کو سمجھ سکیں۔
+        </p>
+      </div>
+
+      <div class="section-heading">
+        <span>✍️ مصنف کے بارے میں</span>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--primary-green); font-size:20px;">رائے کاظم علی کھرل</h3>
+        <p style="margin-top:6px;">
+          <strong>رائے کاظم علی کھرل</strong> ایک اردو مدرس، مصنف اور تعلیمی مواد کے تخلیق کار ہیں جنہوں نے اردو قواعد و ادب کو منظم، شاخ در شاخ اور بصری انداز میں سکھانے کے لیے <strong>"اردو کا شجرہ"</strong> کا منفرد تصور پیش کیا۔
+        </p>
+      </div>
+
+      <!-- Configurable Purchase URL & Content Admin -->
+      <div class="section-heading">
+        <span>⚙️ مواد و خریداری لنک کی ترتیب (Admin / Content System)</span>
+      </div>
+      <div class="card">
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+          منتظم (Administrator) یہاں سے مکمل کتاب کی خریداری (Payhip / Lemon Squeezy) کا حقیقی لنک شامل کر سکتا ہے اور نئے شجرہ نوڈز یا سوالات شامل کر سکتا ہے۔
+        </p>
+        <label style="display:block; font-weight:700; margin-bottom:4px;">مکمل کتاب کا لنک (Payhip یا Lemon Squeezy URL):</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <input type="url" id="admin-purchase-url" placeholder="https://payhip.com/b/... یا https://...lemonsqueezy.com/..." style="flex:1; min-width:220px; padding:8px 12px; border-radius:8px; border:1px solid var(--border-color); direction:ltr; text-align:left;">
+          <button class="btn-gold" onclick="savePurchaseUrl()">لنک محفوظ کریں</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border-color); margin:14px 0;">
+        <h4 style="color:var(--primary-green); margin-bottom:8px;">➕ نیا شجرہ تصور / نوڈ شامل کریں (Scalable Content)</h4>
+        <div style="display:grid; gap:8px;">
+          <select id="admin-parent-node" style="padding:8px; border-radius:8px; border:1px solid var(--border-color); font-family:var(--font-urdu);"></select>
+          <input type="text" id="admin-node-title" placeholder="نئی شاخ / تصور کا عنوان" style="padding:8px; border-radius:8px; border:1px solid var(--border-color); font-family:var(--font-urdu);">
+          <input type="text" id="admin-node-desc" placeholder="مختصر تعریف و وضاحت" style="padding:8px; border-radius:8px; border:1px solid var(--border-color); font-family:var(--font-urdu);">
+          <input type="text" id="admin-node-ex" placeholder="مثال" style="padding:8px; border-radius:8px; border:1px solid var(--border-color); font-family:var(--font-urdu);">
+          <button class="btn-primary" onclick="addCustomTreeNode()">شجرہ میں شامل کریں</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Node Detail Drawer Modal -->
+  <div class="modal-backdrop" id="node-modal-backdrop" onclick="closeNodeModal(event)">
+    <div class="node-drawer" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:13px; color:var(--accent-gold); font-weight:700;">🌳 شجرہ نوڈ کی تفصیل</span>
+        <button class="chip" onclick="closeNodeModal()" style="padding:2px 10px;">✕ بند کریں</button>
+      </div>
+      <div class="breadcrumb" id="modal-breadcrumb"></div>
+      <h2 id="modal-node-title" style="color:var(--primary-green); font-size:23px; margin-bottom:8px;"></h2>
+      <p id="modal-node-desc" style="font-size:17px; margin-bottom:10px;"></p>
+      <div class="example-box" id="modal-node-examples"></div>
+      <div id="modal-subnodes-wrap" style="margin:12px 0;">
+        <strong style="font-size:15px; color:var(--primary-green);">ذیلی شاخیں:</strong>
+        <div class="topic-chips" id="modal-subnodes-list" style="margin-top:6px;"></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; border-top:1px solid var(--border-color); padding-top:14px;">
+        <button class="btn-primary" id="modal-read-book-btn">📖 کتاب میں پڑھیں (Read in Book)</button>
+        <button class="btn-outline" id="modal-bookmark-btn">🔖 شاخ محفوظ کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-bnav="home" onclick="navigateTo('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-bnav="shajra" onclick="navigateTo('shajra')">
+      <span class="nav-icon">🌳</span>
+      <span>شجرہ</span>
+    </button>
+    <button class="nav-item" data-bnav="book" onclick="navigateTo('book')">
+      <span class="nav-icon">📖</span>
+      <span>کتاب</span>
+    </button>
+    <button class="nav-item" data-bnav="mcqs" onclick="navigateTo('mcqs')">
+      <span class="nav-icon">📝</span>
+      <span>MCQs</span>
+    </button>
+    <button class="nav-item" data-bnav="about" onclick="navigateTo('about')">
+      <span class="nav-icon">☰</span>
+      <span>مزید</span>
+    </button>
+  </nav>
+
+<script>
+// ==================== STRUCTURED DATABASE (Books, Chapters, TreeNodes, Concepts, Examples, MCQs, History) ====================
+const DB = {
+  book: {
+    id: "urdu_ka_shajra",
+    title: "اردو کا شجرہ",
+    subtitle: "Urdu Grammar & Literature Through a Tree System",
+    author: "رائے کاظم علی کھرل",
+    tagline: "اردو کو صرف پڑھیں نہیں — اس کا پورا شجر سمجھیں۔"
+  },
+
+  // Hierarchical Tree Nodes (Preserving exact structure requested)
+  treeNodes: [
+    {
+      id: "root",
+      parent: null,
+      title: "اردو زبان و ادب",
+      chapterId: "ch_hija",
+      description: "اردو زبان و ادب کا کل شجرہ جو قواعد (ہجا، صرف، نحو)، بلاغت (بیان، بدیع، عروض)، املا و اوقاف، محاورات، اصنافِ سخن اور تاریخِ ادب پر مشتمل ہے۔",
+      examples: ["مثال: اردو زبان و ادب کی گیارہ بنیادی شاخیں اس شجرے کا تنا ہیں۔"]
+    },
+    // 1. علمِ ہجا
+    {
+      id: "ilm_hija",
+      parent: "root",
+      title: "1. علمِ ہجا",
+      chapterId: "ch_hija",
+      description: "علمِ ہجا قواعد کا وہ بنیادی حصہ ہے جس میں حروفِ تہجی، ان کی آوازوں (اصوات)، مخارج اور حروف کو جوڑ کر لفظ بنانے کے اصولوں سے بحث کی جاتی ہے۔",
+      examples: ["مفرد حروف: ا، ب، پ، ت...", "مرکب (ہکاری) حروف: بھ، پھ، تھ، ٹھ، جھ، چھ، دھ، ڈھ، رھ، ڑھ، کھ، گھ، لھ، مھ، نھ"]
+    },
+    {
+      id: "huroof_mufrad",
+      parent: "ilm_hija",
+      title: "حروفِ مفرد",
+      chapterId: "ch_hija",
+      description: "وہ حروف جو اکیلے لکھے اور بولے جاتے ہیں۔",
+      examples: ["ا، ب، ج، د، ر، س، ص، ط، ع، ف، ق، ک، ل، م، ن، و، ہ، ی"]
+    },
+    {
+      id: "huroof_murakkab",
+      parent: "ilm_hija",
+      title: "حروفِ مرکب (ہکاری حروف)",
+      chapterId: "ch_hija",
+      description: "دو چشمی ھ کے ملنے سے بننے والے ہکاری حروف جو اردو کی مخصوص آوازیں ادا کرتے ہیں۔",
+      examples: ["بھ (بھائی)، پھ (پھول)، تھ (تھالی)، کھ (کھیل)، گھ (گھر)"]
+    },
+    {
+      id: "huroof_illat_sahih",
+      parent: "ilm_hija",
+      title: "حروفِ علت و حروفِ صحیح",
+      chapterId: "ch_hija",
+      description: "حروفِ علت (ا، و، ی) مصوتوں کا کام دیتے ہیں جبکہ باقی تمام حروف، حروفِ صحیح کہلاتے ہیں۔",
+      examples: ["حروفِ علت: الف، واؤ، یائے (مثال: آم، مور، تیر)"]
+    },
+
+    // 2. علمِ صرف
+    {
+      id: "ilm_sarf",
+      parent: "root",
+      title: "2. علمِ صرف",
+      chapterId: "ch_sarf",
+      description: "علمِ صرف قواعد کی وہ شاخ ہے جس میں الفاظ کی ساخت، بناوٹ، تبدیلی اور کلمہ کی اقسام (اسم، فعل، حرف) سے بحث کی جاتی ہے۔",
+      examples: ["مثال: لفظ 'لکھنا' سے لکھتا ہے، لکھا، لکھو، لکھنے والا بنانا علمِ صرف کے دائرے میں آتا ہے۔"]
+    },
+    {
+      id: "kalma",
+      parent: "ilm_sarf",
+      title: "کلمہ",
+      chapterId: "ch_sarf",
+      description: "بامعنی لفظ کو کلمہ کہتے ہیں۔ علمِ صرف میں کلمہ کی تین بنیادی اقسام ہیں: اسم، فعل اور حرف۔",
+      examples: ["اسم: لاہور، کتاب", "فعل: پڑھنا، گیا", "حرف: میں، پر، کو، نے"]
+    },
+    // کلمہ -> اسم
+    {
+      id: "ism",
+      parent: "kalma",
+      title: "اسم",
+      chapterId: "ch_sarf",
+      description: "وہ کلمہ جو کسی شخص، جگہ، چیز یا کیفیت کا نام ہو۔ کتاب میں اسم کی سات بنیادی تقسیمات بیان کی گئی ہیں۔",
+      examples: ["مثال: اقبال، پاکستان، قلم، بہادری، درخت"]
+    },
+    // اسم کی 7 مکمل تقسیمات (بغیر کسی حذف یا تبدیلی کے)
+    {
+      id: "ism_banawat",
+      parent: "ism",
+      title: "اسم بلحاظِ بناوٹ",
+      chapterId: "ch_sarf",
+      description: "بناوٹ یا اشتقاق کے لحاظ سے اسم کی تین قسمیں ہیں: اسمِ جامد، اسمِ مصدر، اور اسمِ مشتق۔",
+      examples: ["جامد: پتھر، چاند", "مصدر: پڑھنا، لکھنا", "مشتق: پڑھنے والا، لکھا ہوا"]
+    },
+    { id: "ism_jamid", parent: "ism_banawat", title: "اسمِ جامد", chapterId: "ch_sarf", description: "وہ اسم جو نہ خود کسی کلمے سے بنا ہو اور نہ اس سے کوئی اور کلمہ بنے۔", examples: ["مثال: میز، کرسی، درخت، پہاڑ"] },
+    { id: "ism_masdar", parent: "ism_banawat", title: "اسمِ مصدر", chapterId: "ch_sarf", description: "وہ اسم جو خود تو کسی کلمے سے نہ بنا ہو مگر اس سے مقررہ قاعدوں کے مطابق کئی افعال اور اسماء بنتے ہوں۔ اردو میں اس کی علامت 'نا' ہے۔", examples: ["مثال: آنا، جانا، دوڑنا، سننا"] },
+    { id: "ism_mushtaq", parent: "ism_banawat", title: "اسمِ مشتق", chapterId: "ch_sarf", description: "وہ اسم جو مصدر سے بنا ہو، جیسے اسمِ فاعل، اسمِ مفعول، اسمِ حالیہ، اسمِ حاصل مصدر، اسمِ معاوضہ۔", examples: ["مثال: دوڑنے والا (اسمِ فاعل)، لکھا ہوا (اسمِ مفعول)"] },
+
+    {
+      id: "ism_mani",
+      parent: "ism",
+      title: "اسم بلحاظِ معنی",
+      chapterId: "ch_sarf",
+      description: "معنی کے لحاظ سے اسم کی بنیادی قسمیں: اسمِ ذات اور اسمِ صفت (نیز اسمِ معرفہ و اسمِ نکرہ)۔",
+      examples: ["اسمِ ذات: آدمی، گھوڑا، پانی", "اسمِ صفت: نیک، تیز، ٹھنڈا"]
+    },
+    {
+      id: "ism_jins",
+      parent: "ism",
+      title: "اسم بلحاظِ جنس",
+      chapterId: "ch_sarf",
+      description: "تذکیر و تانیث کے لحاظ سے اسم کی دو قسمیں ہیں: مذکر اور مؤنث (حقیقی و غیر حقیقی)۔",
+      examples: ["مذکر: لڑکا، شیر، قلم", "مؤنث: لڑکی، شیرنی، کتاب"]
+    },
+    {
+      id: "ism_adad",
+      parent: "ism",
+      title: "اسم بلحاظِ عدد",
+      chapterId: "ch_sarf",
+      description: "گنتی یا تعداد کے لحاظ سے اسم کی دو قسمیں ہیں: واحد اور جمع۔",
+      examples: ["واحد: کتاب، بات، لڑکا", "جمع: کتب/کتابیں، باتیں، لڑکے"]
+    },
+    {
+      id: "ism_sifat",
+      parent: "ism",
+      title: "اسمِ صفت",
+      chapterId: "ch_sarf",
+      description: "وہ اسم جو کسی اسم (موصوف) کی اچھائی، برائی، رنگ، مقدار یا حالت ظاہر کرے۔ اس کی اقسام: صفتِ ذاتی، صفتِ نسبتی، صفتِ عددی، صفتِ مقداری۔",
+      examples: ["صفتِ ذاتی: بہادر سپاہی", "صفتِ نسبتی: لاہوری، پاکستانی", "صفتِ عددی: پانچ کتابیں", "صفتِ مقداری: تھوڑا دودھ"]
+    },
+    // اسمِ معرفہ (تمام تفصیلی ذیلی شاخوں کے ساتھ)
+    {
+      id: "ism_marifa",
+      parent: "ism",
+      title: "اسمِ معرفہ (اسمِ خاص)",
+      chapterId: "ch_sarf",
+      description: "وہ اسم جو کسی خاص شخص، خاص جگہ یا خاص چیز کا نام ہو۔ اسمِ معرفہ کی چار بنیادی قسمیں ہیں: اسمِ عَلَم، اسمِ ضمیر، اسمِ اشارہ اور اسمِ موصول۔",
+      examples: ["مثال: قائداعظم، لاہور، قرآنِ مجید، وہ، یہ، جو"]
+    },
+    {
+      id: "ism_alam",
+      parent: "ism_marifa",
+      title: "اسمِ عَلَم",
+      chapterId: "ch_sarf",
+      description: "وہ خاص نام جو کسی شخص کی پہچان کے لیے بولا جائے۔ اس کی پانچ مشہور قسمیں ہیں: خطاب، لقب، تخلص، کنیت اور عرف۔",
+      examples: ["مثال: شمس العلماء، کلیم اللہ، غالب، ابنِ مریم، گڈو"]
+    },
+    { id: "alam_khitab", parent: "ism_alam", title: "خطاب", chapterId: "ch_sarf", description: "وہ اعزازی نام جو کسی علمی یا قومی خدمت کے اعتراف میں حکومت یا بادشاہ کی طرف سے دیا جائے۔", examples: ["مثال: شمس العلماء، خان بہادر، سر، رستمِ زماں"] },
+    { id: "alam_laqab", parent: "ism_alam", title: "لقب", chapterId: "ch_sarf", description: "وہ وصفی نام جو کسی خاص خوبی یا صفت کی وجہ سے قوم یا عوام کی طرف سے مشہور ہو جائے۔", examples: ["مثال: کلیم اللہ، ذبیح اللہ، قائداعظم، شاعرِ مشرق، بابائے اردو"] },
+    { id: "alam_takhallus", parent: "ism_alam", title: "تخلص", chapterId: "ch_sarf", description: "وہ مختصر نام جو شاعر اپنے اصل نام کے بجائے اپنے شعروں (خصوصاً مقطع) میں استعمال کرتے ہیں۔", examples: ["مثال: غالب، میر، اقبال، حالی، فیض، فراز"] },
+    { id: "alam_kuniyat", parent: "ism_alam", title: "کنیت", chapterId: "ch_sarf", description: "وہ نام جو ماں، باپ، بیٹے، بیٹی یا کسی تعلق کی نسبت سے پکارا جائے۔", examples: ["مثال: ابوالقاسم، ابنِ مریم، امِ کلثوم، بنتِ حوا"] },
+    { id: "alam_urf", parent: "ism_alam", title: "عرف", chapterId: "ch_sarf", description: "وہ نام جو پیار، حقارت یا کسی عادت کی وجہ سے اصل نام کے علاوہ مشہور ہو جائے۔", examples: ["مثال: گڈو، ببلی، چاند، مٹھو، لالو"] },
+
+    {
+      id: "ism_zameer",
+      parent: "ism_marifa",
+      title: "اسمِ ضمیر",
+      chapterId: "ch_sarf",
+      description: "وہ کلمہ جو کسی اسم کی جگہ تکرار سے بچنے کے لیے بولا جائے۔ اس کی اقسام: ضمیرِ شخصی (متکلم، حاضر، غائب)، ضمیرِ استفہامی، ضمیرِ موصولی، ضمیرِ تنکیری۔",
+      examples: ["ضمیرِ متکلم: میں، ہم", "ضمیرِ حاضر: تو، تم، آپ", "ضمیرِ غائب: وہ، انہوں"]
+    },
+    {
+      id: "ism_ishara",
+      parent: "ism_marifa",
+      title: "اسمِ اشارہ",
+      chapterId: "ch_sarf",
+      description: "وہ اسمِ معرفہ جس سے کسی چیز کی طرف اشارہ کیا جائے۔ اس کی دو قسمیں ہیں: اشارہ قریب (یہ، اس، ان) اور اشارہ بعید (وہ، اس، ان)۔",
+      examples: ["اشارہ قریب: یہ کتاب میری ہے۔", "اشارہ بعید: وہ پہاڑ بلند ہے۔"]
+    },
+    {
+      id: "ism_mausool",
+      parent: "ism_marifa",
+      title: "اسمِ موصول",
+      chapterId: "ch_sarf",
+      description: "وہ اسمِ معرفہ جس کے معنی اس وقت تک پورے نہ ہوں جب تک اس کے ساتھ ایک پورا جملہ (صلہ) نہ لگایا جائے۔",
+      examples: ["الفاظ: جو، جس، جن، جسے، جنہیں", "مثال: جو محنت کرے گا وہ کامیاب ہوگا۔"]
+    },
+
+    {
+      id: "ism_nakira",
+      parent: "ism",
+      title: "اسمِ نکرہ (اسمِ عام)",
+      chapterId: "ch_sarf",
+      description: "وہ اسم جو کسی عام شخص، جگہ یا چیز کے لیے بولا جائے۔ اس کی ذیلی قسمیں: اسمِ ذات، اسمِ ظرف (زماں و مکاں)، اسمِ آلہ، اسمِ صوت، اسمِ مصغر، اسمِ مکبر، اسمِ جمع۔",
+      examples: ["ظرفِ مکاں: مسجد، مدرسہ", "ظرفِ زماں: صبح، شام", "اسمِ آلہ: چاقو، قلم", "اسمِ صوت: سائیں سائیں، چھم چھم"]
+    },
+    // کلمہ -> فعل
+    {
+      id: "fail",
+      parent: "kalma",
+      title: "فعل",
+      chapterId: "ch_sarf",
+      description: "وہ کلمہ جس سے کسی کام کا کرنا، ہونا یا سہنا کسی زمانے (ماضی، حال، مستقبل) کے ساتھ پایا جائے۔",
+      examples: ["بلحاظِ زمانہ: ماضی، حال، مستقبل، مضارع، امر، نہی", "بلحاظِ فاعل: فعلِ لازم، فعلِ متعدی، فعلِ معروف، فعلِ مجہول، فعلِ ناقص"]
+    },
+    // کلمہ -> حرف
+    {
+      id: "harf",
+      parent: "kalma",
+      title: "حرف",
+      chapterId: "ch_sarf",
+      description: "وہ کلمہ جو اکیلا کوئی پورا معنی نہ دے بلکہ اسموں اور فعلوں کو آپس میں ملانے کے کام آئے۔",
+      examples: ["حروفِ جار: میں، پر، تک، سے، کو", "حروفِ عطف: اور، و، نیز", "حروفِ ندا: اے، او، ارے", "حروفِ شرط و جزا: اگر، تو"]
+    },
+
+    // 3. علمِ نحو
+    {
+      id: "ilm_nahw",
+      parent: "root",
+      title: "3. علمِ نحو",
+      chapterId: "ch_nahw",
+      description: "علمِ نحو قواعد کا وہ حصہ ہے جس میں کلمات کو آپس میں جوڑ کر مرکبات اور بامعنی جملے بنانے کے اصولوں اور ان کے باہمی تعلق سے بحث کی جاتی ہے۔",
+      examples: ["مرکبِ ناقص: نیک لڑکا", "مرکبِ تام (جملہ): احمد نے کتاب پڑھی۔"]
+    },
+    {
+      id: "murakkabat",
+      parent: "ilm_nahw",
+      title: "مرکبات (مرکبِ ناقص و مرکبِ تام)",
+      chapterId: "ch_nahw",
+      description: "دو یا دو سے زیادہ کلمات کا مجموعہ مرکب کہلاتا ہے۔ اگر بات پوری نہ ہو تو مرکبِ ناقص اور اگر پوری ہو جائے تو مرکبِ تام (جملہ) کہلاتا ہے۔",
+      examples: ["مرکبِ توصیفی: ٹھنڈا پانی", "مرکبِ اضافی: اقبال کا شاہین", "مرکبِ عطفی: شب و روز"]
+    },
+    {
+      id: "jumla_aqsam",
+      parent: "ilm_nahw",
+      title: "جملہ کی اقسام (اسمیہ و فعلیہ)",
+      chapterId: "ch_nahw",
+      description: "جملہ اسمیہ مبتدا، خبر اور فعلِ ناقص سے بنتا ہے جبکہ جملہ فعلیہ فاعل، مفعول اور فعلِ تام سے تشکیل پاتا ہے۔",
+      examples: ["جملہ اسمیہ: موسم خوشگوار ہے۔", "جملہ فعلیہ: بچے نے سبق یاد کیا۔"]
+    },
+
+    // 4. علمِ بیان
+    {
+      id: "ilm_bayan",
+      parent: "root",
+      title: "4. علمِ بیان",
+      chapterId: "ch_bayan",
+      description: "علمِ بیان وہ علم ہے جس کے ذریعے ایک ہی مفہوم کو مختلف اور مؤثر طریقوں سے ادا کرنے کے اصول معلوم ہوتے ہیں۔ اس کی چار بنیادی شاخیں ہیں: تشبیہ، استعارہ، مجازِ مرسل اور کنایہ۔",
+      examples: ["بنیادی ارکان: تشبیہ، استعارہ، مجازِ مرسل، کنایہ"]
+    },
+    {
+      id: "tashbeeh",
+      parent: "ilm_bayan",
+      title: "تشبیہ",
+      chapterId: "ch_bayan",
+      description: "کسی ایک چیز کو کسی مشترک صفت کی بنا پر دوسری چیز کی مانند قرار دینا تشبیہ کہلاتا ہے۔ اس کے پانچ ارکان ہیں: مشبہ، مشبہ بہ، حرفِ تشبیہ، وجہِ شبہ، غرضِ تشبیہ۔",
+      examples: ["مثال: بچہ چاند کی طرح خوبصورت ہے۔ (مشبہ: بچہ، مشبہ بہ: چاند، حرفِ تشبیہ: کی طرح، وجہِ شبہ: خوبصورتی)"]
+    },
+    {
+      id: "istiara",
+      parent: "ilm_bayan",
+      title: "استعارہ",
+      chapterId: "ch_bayan",
+      description: "کسی لفظ کو اس کے حقیقی معنوں کے بجائے مجازی معنوں میں اس طرح استعمال کرنا کہ دونوں میں تشبیہ کا تعلق ہو۔ اس کے تین ارکان ہیں: مستعار لہ، مستعار منہ، وجہِ جامع۔",
+      examples: ["مثال: میرا شیر آ گیا۔ (یہاں بہادر بیٹے کو براہِ راست شیر کہا گیا ہے)"]
+    },
+    {
+      id: "majaz_mursal",
+      parent: "ilm_bayan",
+      title: "مجازِ مرسل",
+      chapterId: "ch_bayan",
+      description: "کسی لفظ کو حقیقی معنوں کے بجائے مجازی معنوں میں اس طرح استعمال کرنا کہ دونوں میں تشبیہ کے سوا کوئی اور تعلق (جز و کل، سبب و مسبب، ظرف و مظروف) پایا جائے۔",
+      examples: ["جز بول کر کل مراد لینا: بسم اللہ پڑھ کر نوالہ اٹھاؤ۔", "ظرف بول کر مظروف مراد لینا: سارا شہر امڈ آیا۔"]
+    },
+    {
+      id: "kinaya",
+      parent: "ilm_bayan",
+      title: "کنایہ",
+      chapterId: "ch_bayan",
+      description: "ایسا لفظ یا کلام جس کے حقیقی معنی بھی مراد لیے جا سکتے ہوں مگر اس سے مجازی یا پوشیدہ معنی مراد لیے جائیں۔",
+      examples: ["مثال: بال سفید ہونا (بڑھاپا آنا)، آنکھیں بچھانا (عزت و احترام کرنا)"]
+    },
+
+    // 5. علمِ بدیع
+    {
+      id: "ilm_badee",
+      parent: "root",
+      title: "5. علمِ بدیع",
+      chapterId: "ch_badee",
+      description: "علمِ بدیع وہ علم ہے جس کے ذریعے کلام میں لفظی اور معنوی خوبصورتی پیدا کرنے والی صنعتوں کا مطالعہ کیا جاتا ہے۔",
+      examples: ["دو بڑی شاخیں: صنائع لفظی اور صنائع معنوی"]
+    },
+    {
+      id: "sanaye_lafzi",
+      parent: "ilm_badee",
+      title: "صنائع لفظی (لفظی صنعتیں)",
+      chapterId: "ch_badee",
+      description: "وہ صنعتیں جن میں کلام کا حسن الفاظ کی ظاہری ترتیب، آواز یا حروف پر منحصر ہو۔",
+      examples: ["تجنیس (تام و ناقص)، ترصیع، اشتقاق، ردّ العجز علی الصدر"]
+    },
+    {
+      id: "sanaye_manwi",
+      parent: "ilm_badee",
+      title: "صنائع معنوی (معنوی صنعتیں)",
+      chapterId: "ch_badee",
+      description: "وہ صنعتیں جن میں کلام کا حسن الفاظ کے بجائے معنی و مفہوم کی گہرائی سے پیدا ہوتا ہے۔",
+      examples: ["تلمیح، تضاد، مراعاۃ النظیر، حسنِ تعلیل، لف و نشر، مبالغہ، تجاہلِ عارفانہ"]
+    },
+    {
+      id: "talmeeh",
+      parent: "sanaye_manwi",
+      title: "تلمیح (صنعتِ تلمیح)",
+      chapterId: "ch_badee",
+      description: "کلام میں کسی مشہور تاریخی واقعے، قرآنی قصے، حدیث یا علمی روایت کی طرف مختصر اشارہ کرنا تلمیح کہلاتا ہے۔",
+      examples: ["مثال: آگ ہے اولادِ ابراہیم ہے نمرود ہے / کیا کسی کو پھر کسی کا امتحاں مقصود ہے (اقبال)"]
+    },
+
+    // 6. علمِ عروض (عین ۱۹ بحور)
+    {
+      id: "ilm_urooz",
+      parent: "root",
+      title: "6. علمِ عروض (۱۹ بحور)",
+      chapterId: "ch_urooz",
+      description: "علمِ عروض وہ علم ہے جس کے ذریعے شعر کے وزن، اوزان، تقطیع اور بحور کی صحت و سقم کو پرکھا جاتا ہے۔ اس کتاب میں عروض کی کل ۱۹ (انیس) مستند بحور بیان کی گئی ہیں۔",
+      examples: ["ارکانِ عروض: فعولن، فاعلن، مفاعیلن، فاعلاتن، مستفعلن، مفعولات، متفاعلن، مفاعلتن"]
+    },
+    {
+      id: "buhoor_19",
+      parent: "ilm_urooz",
+      title: "علمِ عروض کی ۱۹ بحور (مکمل فہرست)",
+      chapterId: "ch_urooz",
+      description: "1. بحرِ ہزج، 2. بحرِ رجز، 3. بحرِ رمل، 4. بحرِ متقارب، 5. بحرِ متدارک، 6. بحرِ کامل، 7. بحرِ وافر، 8. بحرِ طویل، 9. بحرِ مدید، 10. بحرِ بسیط، 11. بحرِ منسرح، 12. بحرِ مضارع، 13. بحرِ مقتضب، 14. بحرِ مجتث، 15. بحرِ سریع، 16. بحرِ جدید (غریب)، 17. بحرِ قریب، 18. بحرِ خفیف، 19. بحرِ مشاکل۔",
+      examples: ["مفرد بحور (7): ہزج، رجز، رمل، متقارب، متدارک، کامل، وافر", "مرکب بحور (12): طویل، مدید، بسیط، منسرح، مضارع، مقتضب، مجتث، سریع، جدید، قریب، خفیف، مشاکل"]
+    },
+
+    // 7. اعراب
+    {
+      id: "aerab",
+      parent: "root",
+      title: "7. اعراب (حرکات و سکنات)",
+      chapterId: "ch_aerab",
+      description: "حروف پر لگائی جانے والی علامات جن سے لفظ کا صحیح تلفظ اور معنی متعین ہوتا ہے۔",
+      examples: ["زبر (فتحہ)، زیر (کسرہ)، پیش (ضمہ)، جزم (سکون)، تشدید، تنوین، مد، ہمزہ"]
+    },
+    { id: "zabar_zer_pesh", parent: "aerab", title: "زبر، زیر، پیش", chapterId: "ch_aerab", description: "زبر حرف کے اوپر، زیر حرف کے نیچے اور پیش حرف کے اوپر لگتا ہے۔", examples: ["مَلِک (بادشاہ) اور مِلک (جائیداد) کا فرق اعراب سے واضح ہوتا ہے۔"] },
+    { id: "jazm_tashdeed", parent: "aerab", title: "جزم، تشدید، تنوین و مد", chapterId: "ch_aerab", description: "جزم ساکن حرف پر، تشدید دو بار پڑھے جانے والے حرف پر، تنوین دو زبر/زیر/پیش اور مد کھینچ کر پڑھے جانے والے الف پر آتی ہے۔", examples: ["تشدید: اَمّاں، محمّدﷺ", "تنوین: فوراً، یقیناً", "مد: آم، آج"] },
+
+    // 8. رموزِ اوقاف
+    {
+      id: "rumooz",
+      parent: "root",
+      title: "8. رموزِ اوقاف",
+      chapterId: "ch_rumooz",
+      description: "عبارت کو درست پڑھنے، سمجھنے اور ٹھہراؤ کے مقامات متعین کرنے کے لیے استعمال ہونے والی علامات کو رموزِ اوقاف کہتے ہیں۔",
+      examples: ["سکتہ (،)، وقفہ (؛)، رابطہ (:)، تفصیلیہ (:۔)، ختمہ (۔)، سوالیہ (؟)، فجائیہ/ندائیہ (!)، واوین (" ")، قوسین ( )، خط (—)"]
+    },
+
+    // 9. روزمرہ، محاورہ اور ضرب الامثال
+    {
+      id: "muhawara",
+      parent: "root",
+      title: "9. روزمرہ، محاورہ اور ضرب الامثال",
+      chapterId: "ch_muhawara",
+      description: "اہلِ زبان کی بول چال کا انداز (روزمرہ)، مصدر کے ساتھ مجازی معنوں میں آنے والا کلام (محاورہ) اور تجربے پر مبنی مشہور کہاوتیں (ضرب الامثال)۔",
+      examples: ["روزمرہ: وہ بازار گیا ہے۔", "محاورہ: نو دو گیارہ ہونا (بھاگ جانا)", "ضرب المثل: ناچ نہ جانے آنگن ٹیڑھا"]
+    },
+
+    // 10. اردو نظم و نثر
+    {
+      id: "nazm_o_nasr",
+      parent: "root",
+      title: "10. اردو نظم و نثر (اصنافِ ادب)",
+      chapterId: "ch_asnaf",
+      description: "اردو ادب کی دو بڑی اصناف: منظوم ادب (شاعری) اور منثور ادب (نثر)۔",
+      examples: ["اصنافِ نظم: غزل، نظم، قصیدہ، مرثیہ، مثنوی، رباعی، قطعہ، مسدس، حمد، نعت", "اصنافِ نثر: داستان، ناول، افسانہ، ڈراما، انشائیہ، مضمون، خاکہ، سوانح، آپ بیتی، سفرنامہ، مکتوب نگاری"]
+    },
+
+    // 11. تاریخِ اردو زبان و ادب
+    {
+      id: "tarikh_urdu",
+      parent: "root",
+      title: "11. تاریخِ اردو زبان و ادب",
+      chapterId: "ch_history",
+      description: "اردو زبان کے آغاز و ارتقا، اس کے تاریخی ناموں، دبستانوں، تحریکوں اور پاکستان و ہندوستان میں معاصر اردو ادب کی تاریخ۔",
+      examples: ["تاریخی نام: ہندوی، ہندی، دہلوی، ریختہ، گجری، دکنی، اردو، اردوئے معلیٰ، ہندوستانی"]
+    }
+  ],
+
+  // Full Book Chapters Content
+  chapters: [
+    {
+      id: "ch_hija",
+      number: 1,
+      title: "باب اول: علمِ ہجا",
+      summary: "حروفِ تہجی، مفرد و مرکب حروف، حروفِ علت و صحیح",
+      content: `
+        <h2>باب اول: علمِ ہجا</h2>
+        <p><strong>علمِ ہجا</strong> قواعد کی پہلی اور بنیادی شاخ ہے۔ اس میں حروفِ تہجی کی پہچان، ان کی اصوات (آوازوں)، مخارج اور حروف کو باہم جوڑ کر لفظ بنانے کے اصولوں کا مطالعہ کیا جاتا ہے۔</p>
+        <h3>1. حروفِ مفرد اور حروفِ مرکب</h3>
+        <p>اردو حروفِ تہجی میں <strong>مفرد حروف</strong> اکیلی آوازوں کی نمائندگی کرتے ہیں، جبکہ دو چشمی "ھ" کے ملنے سے بننے والے 15 حروف <strong>مرکب (ہکاری) حروف</strong> کہلاتے ہیں: بھ، پھ، تھ، ٹھ، جھ، چھ، دھ، ڈھ، رھ، ڑھ، کھ، گھ، لھ، مھ، نھ۔</p>
+        <h3>2. حروفِ علت اور حروفِ صحیح</h3>
+        <p><strong>حروفِ علت</strong> تین ہیں: <strong>ا، و، ی</strong>۔ یہ الفاظ میں مصوتوں (Vowels) کا کام دیتے ہیں۔ ان کے علاوہ باقی تمام حروف <strong>حروفِ صحیح</strong> کہلاتے ہیں۔</p>
+      `
+    },
+    {
+      id: "ch_sarf",
+      number: 2,
+      title: "باب دوم: علمِ صرف (کلمہ و اسمِ معرفہ کا شجرہ)",
+      summary: "کلمہ کی اقسام، اسم کی سات تقسیمات اور اسمِ معرفہ کی تمام ذیلی شاخیں",
+      content: `
+        <h2>باب دوم: علمِ صرف</h2>
+        <p><strong>علمِ صرف</strong> میں الفاظ کی ساخت اور بناوٹ سے بحث کی جاتی ہے۔ بامعنی لفظ کو <strong>کلمہ</strong> اور بے معنی لفظ کو <strong>مہمل</strong> کہتے ہیں۔</p>
+        <h3>کلمہ کی تین بنیادی اقسام</h3>
+        <p>کلمہ کی تین قسمیں ہیں: <strong>1. اسم</strong>، <strong>2. فعل</strong>، <strong>3. حرف</strong>۔</p>
+        <h3>اسم کی سات بنیادی تقسیمات</h3>
+        <table class="reader-table">
+          <tr><th>جہتِ تقسیم</th><th>اقسام</th><th>مثالیں</th></tr>
+          <tr><td>1. بلحاظِ بناوٹ</td><td>جامد، مصدر، مشتق</td><td>پتھر، پڑھنا، پڑھنے والا</td></tr>
+          <tr><td>2. بلحاظِ معنی</td><td>اسمِ ذات، اسمِ صفت</td><td>آدمی، بہادر</td></tr>
+          <tr><td>3. بلحاظِ جنس</td><td>مذکر، مؤنث</td><td>شیر، شیرنی</td></tr>
+          <tr><td>4. بلحاظِ عدد</td><td>واحد، جمع</td><td>کتاب، کتب / کتابیں</td></tr>
+          <tr><td>5. اسمِ صفت</td><td>ذاتی، نسبتی، عددی، مقداری</td><td>نیک، پاکستانی، دس، تھوڑا</td></tr>
+          <tr><td>6. اسمِ معرفہ</td><td>عَلَم، ضمیر، اشارہ، موصول</td><td>غالب، وہ، یہ، جو</td></tr>
+          <tr><td>7. اسمِ نکرہ</td><td>ظرف، آلہ، صوت، مصغر، مکبر، جمع</td><td>مسجد، قلم، چھم چھم، باغیچہ</td></tr>
+        </table>
+        <h3>اسمِ معرفہ اور اسمِ عَلَم کی تفصیل</h3>
+        <p><strong>اسمِ معرفہ</strong> کسی خاص شخص، جگہ یا چیز کا نام ہے۔ اس کی چار قسمیں ہیں: <strong>اسمِ عَلَم، اسمِ ضمیر، اسمِ اشارہ، اسمِ موصول</strong>۔</p>
+        <p><strong>اسمِ عَلَم کی پانچ قسمیں:</strong></p>
+        <ul>
+          <li><strong>خطاب:</strong> حکومت یا بادشاہ کی طرف سے دیا جانے والا اعزازی نام (شمس العلماء، سر)۔</li>
+          <li><strong>لقب:</strong> کسی خوبی کی وجہ سے قوم کی طرف سے مشہور نام (کلیم اللہ، قائداعظم، شاعرِ مشرق)۔</li>
+          <li><strong>تخلص:</strong> شاعر کا مختصر قلمی نام (غالب، میر، اقبال)۔</li>
+          <li><strong>کنیت:</strong> ماں، باپ یا بیٹے کی نسبت سے پکارا جانے والا نام (ابوالقاسم، ابنِ مریم)۔</li>
+          <li><strong>عرف:</strong> پیار یا عادت کی وجہ سے مشہور نام (گڈو، ببلی)۔</li>
+        </ul>
+      `
+    },
+    {
+      id: "ch_nahw",
+      number: 3,
+      title: "باب سوم: علمِ نحو",
+      summary: "مرکبات (مرکبِ ناقص و تام) اور جملے کی ساخت",
+      content: `
+        <h2>باب سوم: علمِ نحو</h2>
+        <p><strong>علمِ نحو</strong> میں کلمات کو جوڑ کر مرکب اور جملہ بنانے کے قواعد بیان کیے جاتے ہیں۔</p>
+        <h3>مرکبِ ناقص اور مرکبِ تام</h3>
+        <p><strong>مرکبِ ناقص</strong> وہ ہے جس سے بات پوری نہ ہو، جیسے: مرکبِ توصیفی (نیک لڑکا)، مرکبِ اضافی (احمد کی کتاب)، مرکبِ عطفی (زمین و آسمان)، مرکبِ عددی (پانچ قلم)، مرکبِ امتزاجی (فیصل آباد)۔</p>
+        <p><strong>مرکبِ تام (جملہ)</strong> وہ ہے جس سے بات پوری طرح سمجھ آ جائے۔ اس کی دو قسمیں ہیں: <strong>جملہ اسمیہ</strong> اور <strong>جملہ فعلیہ</strong>۔</p>
+      `
+    },
+    {
+      id: "ch_bayan",
+      number: 4,
+      title: "باب چہارم: علمِ بیان",
+      summary: "تشبیہ، استعارہ، مجازِ مرسل اور کنایہ",
+      content: `
+        <h2>باب چہارم: علمِ بیان</h2>
+        <p><strong>علمِ بیان</strong> ایک ہی بات کو مختلف، مؤثر اور بلیغ انداز میں بیان کرنے کا فن ہے۔ اس کی چار بنیادی شاخیں ہیں:</p>
+        <h3>1. تشبیہ</h3>
+        <p>کسی چیز کو مشترک صفت کی بنا پر دوسری چیز جیسا قرار دینا۔ اس کے پانچ ارکان ہیں: <strong>مشبہ، مشبہ بہ، حرفِ تشبیہ، وجہِ شبہ، غرضِ تشبیہ</strong>۔ (مثال: نازکی اس کے لب کی کیا کہیے / پنکھڑی اک گلاب کی سی ہے)</p>
+        <h3>2. استعارہ</h3>
+        <p>کسی لفظ کو مجازی معنوں میں اس طرح لینا کہ تشبیہ کا تعلق ہو مگر حرفِ تشبیہ نہ ہو۔ ارکانِ استعارہ تین ہیں: <strong>مستعار لہ، مستعار منہ، وجہِ جامع</strong>۔ (مثال: پتا پتا بوٹا بوٹا حال ہمارا جانے ہے)</p>
+        <h3>3. مجازِ مرسل</h3>
+        <p>حقیقی اور مجازی معنوں میں تشبیہ کے علاوہ کوئی اور علاقہ (تعلق) ہو، جیسے جز بول کر کل یا کل بول کر جز مراد لینا۔</p>
+        <h3>4. کنایہ</h3>
+        <p>ایسا کلام جس کے حقیقی معنی بھی درست ہوں مگر اس سے پوشیدہ یا لازمی معنی مراد لیے جائیں، جیسے "ہاتھ رنگنا" یا "بال سفید ہونا"۔</p>
+      `
+    },
+    {
+      id: "ch_badee",
+      number: 5,
+      title: "باب پنجم: علمِ بدیع",
+      summary: "صنائع لفظی، صنائع معنوی اور صنعتِ تلمیح",
+      content: `
+        <h2>باب پنجم: علمِ بدیع</h2>
+        <p><strong>علمِ بدیع</strong> کلام میں لفظی اور معنوی حسن پیدا کرنے والی صنعتوں کا علم ہے۔</p>
+        <h3>صنائع لفظی</h3>
+        <p>تجنیسِ تام و ناقص، ترصیع، اشتقاق، قلب وغیرہ جن میں حسن الفاظ کی ساخت سے پیدا ہوتا ہے۔</p>
+        <h3>صنائع معنوی اور تلمیح</h3>
+        <p><strong>صنعتِ تلمیح:</strong> کسی مشہور تاریخی، مذہبی یا علمی واقعے کی طرف اشارہ کرنا، جیسے "ابنِ مریم ہوا کرے کوئی / میرے دکھ کی دوا کرے کوئی"۔ اس کے علاوہ تضاد، مراعاۃ النظیر، حسنِ تعلیل، لف و نشر اور مبالغہ اہم معنوی صنعتیں ہیں۔</p>
+      `
+    },
+    {
+      id: "ch_urooz",
+      number: 6,
+      title: "باب ششم: علمِ عروض (۱۹ بحور)",
+      summary: "شعر کا وزن، تقطیع اور علمِ عروض کی انیس مستند بحور",
+      content: `
+        <h2>باب ششم: علمِ عروض</h2>
+        <p><strong>علمِ عروض</strong> شعر کے وزن اور بحر کو جانچنے کا علم ہے۔ اردو شاعری میں مستعمل <strong>۱۹ (انیس) بحور</strong> درج ذیل ہیں:</p>
+        <table class="reader-table">
+          <tr><th>شمار</th><th>نامِ بحر</th><th>قسم</th><th>شمار</th><th>نامِ بحر</th><th>قسم</th></tr>
+          <tr><td>1</td><td>بحرِ ہزج</td><td>مفرد</td><td>11</td><td>بحرِ منسرح</td><td>مرکب</td></tr>
+          <tr><td>2</td><td>بحرِ رجز</td><td>مفرد</td><td>12</td><td>بحرِ مضارع</td><td>مرکب</td></tr>
+          <tr><td>3</td><td>بحرِ رمل</td><td>مفرد</td><td>13</td><td>بحرِ مقتضب</td><td>مرکب</td></tr>
+          <tr><td>4</td><td>بحرِ متقارب</td><td>مفرد</td><td>14</td><td>بحرِ مجتث</td><td>مرکب</td></tr>
+          <tr><td>5</td><td>بحرِ متدارک</td><td>مفرد</td><td>15</td><td>بحرِ سریع</td><td>مرکب</td></tr>
+          <tr><td>6</td><td>بحرِ کامل</td><td>مفرد</td><td>16</td><td>بحرِ جدید (غریب)</td><td>مرکب</td></tr>
+          <tr><td>7</td><td>بحرِ وافر</td><td>مفرد</td><td>17</td><td>بحرِ قریب</td><td>مرکب</td></tr>
+          <tr><td>8</td><td>بحرِ طویل</td><td>مرکب</td><td>18</td><td>بحرِ خفیف</td><td>مرکب</td></tr>
+          <tr><td>9</td><td>بحرِ مدید</td><td>مرکب</td><td>19</td><td>بحرِ مشاکل</td><td>مرکب</td></tr>
+          <tr><td>10</td><td>بحرِ بسیط</td><td>مرکب</td><td>—</td><td>کل تعداد: ۱۹ بحور</td><td>—</td></tr>
+        </table>
+      `
+    },
+    {
+      id: "ch_aerab",
+      number: 7,
+      title: "باب ہفتم: اعراب",
+      summary: "زبر، زیر، پیش، جزم، تشدید، تنوین اور مد",
+      content: `
+        <h2>باب ہفتم: اعراب</h2>
+        <p>حروف کی حرکات و سکنات کو <strong>اعراب</strong> کہتے ہیں۔ اہم علامات یہ ہیں: <strong>زبر (فتحہ)</strong>، <strong>زیر (کسرہ)</strong>، <strong>پیش (ضمہ)</strong>، <strong>جزم (سکون)</strong>، <strong>تشدید (ّ)</strong>، <strong>تنوین (اً)</strong> اور <strong>مد (آ)</strong>۔</p>
+      `
+    },
+    {
+      id: "ch_rumooz",
+      number: 8,
+      title: "باب ہشتم: رموزِ اوقاف",
+      summary: "عبارت میں ٹھہراؤ اور علامات کا درست استعمال",
+      content: `
+        <h2>باب ہشتم: رموزِ اوقاف</h2>
+        <p>عبارت میں مفہوم کی وضاحت کے لیے استعمال ہونے والی علامات:</p>
+        <ul>
+          <li><strong>سکتہ (،):</strong> مختصر ترین ٹھہراؤ کے لیے۔</li>
+          <li><strong>وقفہ (؛):</strong> سکتہ سے قدرے زیادہ ٹھہراؤ کے لیے۔</li>
+          <li><strong>رابطہ (:):</strong> کسی قول یا وضاحت سے پہلے۔</li>
+          <li><strong>تفصیلیہ (:۔):</strong> فہرست یا تفصیل بیان کرنے سے قبل۔</li>
+          <li><strong>ختمہ (۔):</strong> جملہ مکمل ہونے پر۔</li>
+          <li><strong>سوالیہ (؟):</strong> استفہامی جملوں کے آخر میں۔</li>
+          <li><strong>فجائیہ / ندائیہ (!):</strong> خوشی، غم، حیرت یا پکار کے اظہار پر۔</li>
+          <li><strong>واوین (" "):</strong> کسی کا قول ہو بہو نقل کرنے کے لیے۔</li>
+          <li><strong>قوسین ( ):</strong> جملہ معترضہ یا اضافی وضاحت کے لیے۔</li>
+        </ul>
+      `
+    },
+    {
+      id: "ch_muhawara",
+      number: 9,
+      title: "باب نہم: روزمرہ، محاورہ اور ضرب الامثال",
+      summary: "روزمرہ، محاورہ اور ضرب المثل کا فرق اور مثالیں",
+      content: `
+        <h2>باب نہم: روزمرہ، محاورہ اور ضرب الامثال</h2>
+        <p><strong>روزمرہ:</strong> اہلِ زبان کی عام بول چال جس میں الفاظ اپنے حقیقی معنوں میں استعمال ہوں۔</p>
+        <p><strong>محاورہ:</strong> دو یا دو سے زیادہ الفاظ کا مجموعہ جو مصدر کے ساتھ آئے اور حقیقی کے بجائے مجازی معنی دے (مثلاً: آب آب ہونا، تارے گننا)۔</p>
+        <p><strong>ضرب المثل (کہاوت):</strong> وہ جامع جملہ جو کسی تجربے یا مشاہدے کا نچوڑ ہو اور اس میں کوئی تبدیلی نہ کی جا سکے (مثلاً: اونٹ کے منہ میں زیرہ)۔</p>
+      `
+    },
+    {
+      id: "ch_asnaf",
+      number: 10,
+      title: "باب دہم: اردو نظم و نثر (اصنافِ ادب)",
+      summary: "شعری اور نثری اصناف کی مکمل درجہ بندی",
+      content: `
+        <h2>باب دہم: اردو نظم و نثر</h2>
+        <h3>اصنافِ نظم (شاعری)</h3>
+        <p><strong>غزل:</strong> ہم قافیہ و ہم ردیف اشعار پر مشتمل صنف جس کا ہر شعر الگ اکائی ہوتا ہے۔ پہلا شعر مطلع اور تخلص والا آخری شعر مقطع کہلاتا ہے۔</p>
+        <p><strong>نظم:</strong> کسی ایک مرکزی خیال یا موضوع پر تسلسل کے ساتھ لکھی گئی شاعری۔</p>
+        <p><strong>قصیدہ، مرثیہ، مثنوی، رباعی، قطعہ، مسدس، حمد، نعت، منقبت، شہر آشوب۔</strong></p>
+        <h3>اصنافِ نثر</h3>
+        <p><strong>افسانوی نثر:</strong> داستان، ناول، افسانہ، ڈراما۔</p>
+        <p><strong>غیر افسانوی نثر:</strong> مضمون، انشائیہ، خاکہ، سوانح، آپ بیتی، سفرنامہ، مکتوب نگاری، رپورتاژ، تنقید و تحقیق۔</p>
+      `
+    },
+    {
+      id: "ch_history",
+      number: 11,
+      title: "باب یازدہم: تاریخِ اردو زبان و ادب",
+      summary: "آغاز و ارتقا، تاریخی نام، دبستان، تحریکیں اور معاصر ادب",
+      content: `
+        <h2>باب یازدہم: تاریخِ اردو زبان و ادب</h2>
+        <p>اردو زبان برصغیر کی مقامی پراکرتوں (خصوصاً کھڑی بولی اور شورسینی اپ بھرنش) کے بطن سے پیدا ہوئی اور عربی، فارسی و ترکی الفاظ کے امتزاج سے پروان چڑھی۔</p>
+        <p><strong>تاریخی نام:</strong> ہندوی، ہندی، دہلوی، ریختہ، گجری، دکنی، اردو، اردوئے معلیٰ اور ہندوستانی۔</p>
+        <p>تفصیلی ادوار، تحریکوں اور مستند و متنازع اولیات کے مطالعہ کے لیے ایپ کے <strong>"تاریخِ اردو"</strong> سیکشن کا ملاحظہ کریں۔</p>
+      `
+    }
+  ],
+
+  // Detailed History of Urdu Sections (With strict distinction of اولین / قدیم ترین محفوظ مثال / مستند مثال / متنازع دعویٰ)
+  historySections: [
+    {
+      title: "1. اردو کا آغاز، ارتقا اور لسانی اثرات",
+      tagType: "mustanad",
+      tagLabel: "مستند لسانی ارتقا",
+      body: "اردو ایک ہند آریائی زبان ہے جو دہلی اور نواحِ دہلی کی کھڑی بولی سے تشکیل پائی۔ مسلمانوں کی آمد کے بعد عربی، فارسی اور ترکی زبانوں کے الفاظ، تراکیب اور تہذیبی اثرات اس میں شامل ہوئے۔ لفظ 'اردو' ترکی زبان کا لفظ ہے جس کے معنی لشکر یا چھاؤنی کے ہیں۔"
+    },
+    {
+      title: "2. اردو کے تاریخی نام",
+      tagType: "mustanad",
+      tagLabel: "تاریخی شواہد",
+      body: "مختلف ادوار اور علاقوں میں اردو کو جن ناموں سے پکارا گیا: <strong>ہندوی، ہندی، دہلوی، ریختہ، گجری، دکنی، اردو، اردوئے معلیٰ اور ہندوستانی</strong>۔"
+    },
+    {
+      title: "3. ابتدائی اردو ادب اور اولیات کی تحقیقی تفریق",
+      tagType: "disputed",
+      tagLabel: "اولین / قدیم ترین / متنازع دعاوی",
+      body: `
+        <p><span class="badge-tag badge-disputed">مختلف فیہ / متنازع دعویٰ</span> <strong>امیر خسرو:</strong> انہیں روایتی طور پر اردو کا اولین شاعر کہا جاتا ہے، تاہم ان سے منسوب اردو کلام کی استنادی حیثیت محققین کے نزدیک متنازع ہے۔</p>
+        <p><span class="badge-tag badge-qadeem">قدیم ترین محفوظ مثال</span> <strong>فخر الدین نظامی کی مثنوی "کدم راؤ پدم راؤ" (1421ء تا 1435ء):</strong> دکنی اردو کی قدیم ترین محفوظ مثنوی تسلیم کی جاتی ہے۔</p>
+        <p><span class="badge-tag badge-mustanad">مستند مثال</span> <strong>ملا وجہی کی "سب رس" (1635ء):</strong> دکنی نثر کی پہلی مستند تمثیلی داستان مانی جاتی ہے۔</p>
+        <p><span class="badge-tag badge-awwaleen">اولین</span> <strong>قلی قطب شاہ:</strong> اردو کے پہلے صاحبِ دیوان شاعر تسلیم کیے جاتے ہیں۔</p>
+      `
+    },
+    {
+      title: "4. دکنی ادب، دبستانِ دہلی اور دبستانِ لکھنؤ",
+      tagType: "mustanad",
+      tagLabel: "ادبی دبستان",
+      body: "<strong>دکنی ادب:</strong> گولکنڈہ اور بیجاپور میں پروان چڑھا (قلی قطب شاہ، ولی دکنی)۔<br><strong>دبستانِ دہلی:</strong> داخلیت، سوز و گداز اور سادگی اس کی پہچان ہے (میر تقی میر، مرزا غالب، خواجہ میر درد)۔<br><strong>دبستانِ لکھنؤ:</strong> خارجیت، معاملہ بندی اور رعایتِ لفظی اس کی خصوصیات ہیں (ناسخ، آتش، انیس، دبیر)۔"
+    },
+    {
+      title: "5. فورٹ ولیم کالج اور تحریکِ علی گڑھ",
+      tagType: "mustanad",
+      tagLabel: "تحریکات و ادارے",
+      body: "<strong>فورٹ ولیم کالج (1800ء، کلکتہ):</strong> ڈاکٹر جان گلکرسٹ کی زیرِ نگرانی سادہ و سلیس اردو نثر کو فروغ ملا (میر امن کی 'باغ و بہار')۔<br><strong>تحریکِ علی گڑھ:</strong> سرسید احمد خان اور ان کے رفقا (حالی، شبلی، نذیر احمد، ذکاء اللہ) نے اردو نثر کو جدید علمی و سائنسی اسلوب دیا۔"
+    },
+    {
+      title: "6. ترقی پسند تحریک، حلقہ اربابِ ذوق، جدیدیت اور مابعد جدیدیت",
+      tagType: "mustanad",
+      tagLabel: "جدید ادبی رجحانات",
+      body: "<strong>ترقی پسند تحریک (1936ء):</strong> ادب برائے زندگی اور سماجی حقیقت نگاری کا علمبردار رجحان (پریم چند، فیض احمد فیض، کرشن چندر)۔<br><strong>حلقہ اربابِ ذوق (1939ء):</strong> ہیئت کے تجربات اور داخلی اظہار پر زور (میرا جی، ن۔ م۔ راشد)۔<br><strong>جدیدیت اور مابعد جدیدیت:</strong> فرد کی تنہائی، علامت نگاری اور بیانیے کے نئے تجربات۔"
+    },
+    {
+      title: "7. تقسیمِ ہند، پاکستانی، ہندوستانی اور معاصر اردو ادب",
+      tagType: "mustanad",
+      tagLabel: "معاصر منظرنامہ",
+      body: "1947ء کی تقسیم نے اردو ادب کو گہرے موضوعات دیے (سعادت حسن منٹو، راجندر سنگھ بیدی، قرۃ العین حیدر)۔ تقسیم کے بعد <strong>پاکستانی اردو ادب</strong>، <strong>ہندوستانی اردو ادب</strong> اور <strong>معاصر عالمی اردو ادب</strong> نے غزل، نظم، افسانہ، ناول اور تنقید میں نئے آفاق روشن کیے۔"
+    }
+  ],
+
+  // Verified MCQs Strictly Derived from Book Content
+  mcqs: [
+    { id: 1, category: "علمِ صرف", q: "اردو قواعد میں 'کلمہ' کس علم کی شاخ کے تحت آتا ہے؟", options: ["علمِ ہجا", "علمِ صرف", "علمِ نحو", "علمِ عروض"], ans: 1, exp: "کتاب کے شجرہ نظام کے مطابق کلمہ علمِ صرف کی بنیادی شاخ ہے جس کی تین اقسام اسم، فعل اور حرف ہیں۔" },
+    { id: 2, category: "علمِ صرف", q: "کلمہ کی بنیادی اقسام کتنی ہیں؟", options: ["دو", "تین", "چار", "پانچ"], ans: 1, exp: "کلمہ کی تین بنیادی اقسام ہیں: اسم، فعل اور حرف۔" },
+    { id: 3, category: "علمِ صرف", q: "بناوٹ کے لحاظ سے اسم کی کتنی قسمیں ہیں؟", options: ["دو", "تین", "چار", "سات"], ans: 1, exp: "بناوٹ کے لحاظ سے اسم کی تین قسمیں ہیں: اسمِ جامد، اسمِ مصدر اور اسمِ مشتق۔" },
+    { id: 4, category: "علمِ صرف", q: "اسمِ معرفہ کی بنیادی اقسام کون سی ہیں؟", options: ["جامد، مصدر، مشتق", "عَلَم، ضمیر، اشارہ، موصول", "خطاب، لقب، تخلص", "واحد، جمع، مذکر"], ans: 1, exp: "اسمِ معرفہ کی چار بنیادی اقسام ہیں: اسمِ عَلَم، اسمِ ضمیر، اسمِ اشارہ اور اسمِ موصول۔" },
+    { id: 5, category: "علمِ صرف", q: "وہ اعزازی نام جو حکومت یا بادشاہ کی طرف سے علمی یا قومی خدمت پر دیا جائے، کیا کہلاتا ہے؟", options: ["لقب", "خطاب", "کنیت", "عرف"], ans: 1, exp: "حکومت یا دربار کی طرف سے عطا کردہ اعزازی نام خطاب کہلاتا ہے، جیسے شمس العلماء۔" },
+    { id: 6, category: "علمِ صرف", q: "نام 'ابنِ مریم' اور 'ابوالقاسم' اسمِ عَلَم کی کس قسم سے تعلق رکھتے ہیں؟", options: ["تخلص", "لقب", "کنیت", "عرف"], ans: 2, exp: "ماں، باپ یا بیٹے کی نسبت سے پکارا جانے والا نام کنیت کہلاتا ہے۔" },
+    { id: 7, category: "علمِ بیان", q: "علمِ بیان کی بنیادی شاخیں کون سی ہیں؟", options: ["تشبیہ، استعارہ، مجازِ مرسل، کنایہ", "تلمیح، تضاد، حسنِ تعلیل", "ہزج، رجز، رمل", "مطلع، مقطع، قافیہ"], ans: 0, exp: "علمِ بیان کی چار بنیادی شاخیں ہیں: تشبیہ، استعارہ، مجازِ مرسل اور کنایہ۔" },
+    { id: 8, category: "علمِ بیان", q: "ارکانِ تشبیہ کی کل تعداد کتنی ہے؟", options: ["تین", "چار", "پانچ", "چھ"], ans: 2, exp: "ارکانِ تشبیہ پانچ ہیں: مشبہ، مشبہ بہ، حرفِ تشبیہ، وجہِ شبہ اور غرضِ تشبیہ۔" },
+    { id: 9, category: "علمِ بدیع", q: "کلام میں کسی مشہور تاریخی یا قرآنی واقعے کی طرف اشارہ کرنا کیا کہلاتا ہے؟", options: ["تشبیہ", "تلمیح", "تجنیس", "کنایہ"], ans: 1, exp: "علمِ بدیع کی معنوی صنعتوں میں کسی تاریخی یا مذہبی واقعے کی طرف اشارہ کرنا 'تلمیح' کہلاتا ہے۔" },
+    { id: 10, category: "علمِ عروض", q: "کتاب 'اردو کا شجرہ' میں علمِ عروض کی کل کتنی بحور بیان کی گئی ہیں؟", options: ["12 بحور", "15 بحور", "19 بحور", "24 بحور"], ans: 2, exp: "کتاب میں علمِ عروض کی کل 19 (انیس) مستند بحور بیان کی گئی ہیں جن میں 7 مفرد اور 12 مرکب بحور شامل ہیں۔" },
+    { id: 11, category: "علمِ ہجا", q: "اردو حروفِ تہجی میں حروفِ علت کتنے ہیں؟", options: ["دو", "تین (ا، و، ی)", "چار", "پانچ"], ans: 1, exp: "حروفِ علت تین ہیں: الف، واؤ اور یائے (ا، و، ی)۔" },
+    { id: 12, category: "رموزِ اوقاف", q: "عبارت میں مختصر ترین ٹھہراؤ کے لیے کون سی علامت استعمال ہوتی ہے؟", options: ["ختمہ (۔)", "سکتہ (،)", "وقفہ (؛)", "رابطہ (:)"], ans: 1, exp: "مختصر ترین ٹھہراؤ کے لیے سکتہ (،) کی علامت استعمال کی جاتی ہے۔" },
+    { id: 13, category: "روزمرہ، محاورہ اور ضرب الامثال", q: "وہ کلام جو مصدر کے ساتھ آئے اور حقیقی کے بجائے مجازی معنی دے، کیا کہلاتا ہے؟", options: ["روزمرہ", "محاورہ", "ضرب المثل", "مرکبِ اضافی"], ans: 1, exp: "محاورہ ہمیشہ مصدر کے ساتھ آتا ہے اور مجازی معنی دیتا ہے، جیسے 'نو دو گیارہ ہونا'۔" },
+    { id: 14, category: "تاریخِ اردو زبان و ادب", q: "دکنی نثر کی پہلی مستند تمثیلی داستان 'سب رس' کس کی تصنیف ہے؟", options: ["میر امن", "ملا وجہی", "قلی قطب شاہ", "فخر الدین نظامی"], ans: 1, exp: "ملا وجہی کی تصنیف 'سب رس' (1635ء) دکنی نثر کی پہلی مستند تمثیلی داستان تسلیم کی جاتی ہے۔" },
+    { id: 15, category: "اعراب", q: "کسی حرف کو دو مرتبہ پڑھنے کے لیے کون سی علامت لگائی جاتی ہے؟", options: ["جزم", "تشدید", "مد", "تنوین"], ans: 1, exp: "تشدید (ّ) اس حرف پر لگائی جاتی ہے جسے دو بار ملا کر پڑھا جائے، جیسے 'امّاں'۔" }
+  ]
+};
+
+// ==================== STATE & LOCAL STORAGE ====================
+let appState = {
+  theme: localStorage.getItem('uks_theme') || 'light',
+  fontSize: parseInt(localStorage.getItem('uks_fontSize')) || 20,
+  currentChapterId: localStorage.getItem('uks_currentChapter') || 'ch_hija',
+  readChapters: JSON.parse(localStorage.getItem('uks_readChapters') || '["ch_hija"]'),
+  recentChapters: JSON.parse(localStorage.getItem('uks_recentChapters') || '["ch_hija"]'),
+  bookmarks: JSON.parse(localStorage.getItem('uks_bookmarks') || '[]'),
+  notes: JSON.parse(localStorage.getItem('uks_notes') || '{}'),
+  purchaseUrl: localStorage.getItem('uks_purchaseUrl') || '',
+  customNodes: JSON.parse(localStorage.getItem('uks_customNodes') || '[]'),
+  treeZoom: 1
+};
+
+// Merge custom nodes if added by admin
+function getAllTreeNodes() {
+  return [...DB.treeNodes, ...appState.customNodes];
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(appState.theme);
+  document.documentElement.style.setProperty('--reader-font-size', appState.fontSize + 'px');
+  
+  renderMasterTree();
+  populateChapterSelect();
+  loadChapter(appState.currentChapterId, false);
+  renderHistorySections();
+  renderBookmarks();
+  updateHomeProgress();
+  renderPurchaseCTA();
+  populateAdminParentSelect();
+  performGlobalSearch('');
+});
+
+// ==================== NAVIGATION ====================
+function navigateTo(viewName) {
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  const target = document.getElementById('view-' + viewName);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.top-tabs .chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nav === viewName);
+  });
+
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.bnav === viewName);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== THEME & FONT CONTROLS ====================
+function setTheme(themeName) {
+  appState.theme = themeName;
+  localStorage.setItem('uks_theme', themeName);
+  applyTheme(themeName);
+}
+
+function cycleTheme() {
+  const order = ['light', 'sepia', 'dark'];
+  const next = order[(order.indexOf(appState.theme) + 1) % order.length];
+  setTheme(next);
+}
+
+function applyTheme(themeName) {
+  document.body.classList.remove('theme-dark', 'theme-sepia');
+  if (themeName === 'dark') document.body.classList.add('theme-dark');
+  if (themeName === 'sepia') document.body.classList.add('theme-sepia');
+}
+
+function changeFontSize(delta) {
+  appState.fontSize = Math.min(30, Math.max(15, appState.fontSize + delta));
+  localStorage.setItem('uks_fontSize', appState.fontSize);
+  document.documentElement.style.setProperty('--reader-font-size', appState.fontSize + 'px');
+}
+
+// ==================== INTERACTIVE MASTER SHAJRA ====================
+function renderMasterTree() {
+  const container = document.getElementById('master-tree-container');
+  const allNodes = getAllTreeNodes();
+
+  function buildList(parentId, level) {
+    const children = allNodes.filter(n => n.parent === parentId);
+    if (!children.length) return '';
+
+    let html = `<ul class="tree-ul">`;
+    children.forEach(node => {
+      const subChildren = allNodes.filter(n => n.parent === node.id);
+      const hasSub = subChildren.length > 0;
+      const levelClass = level === 1 ? 'level-1' : '';
+      html += `
+        <li class="tree-li" id="li-${node.id}">
+          <div class="tree-node-row">
+            <button class="tree-toggle ${hasSub ? '' : 'leaf'}" onclick="toggleTreeBranch('${node.id}', this)">
+              ${hasSub ? '+' : '•'}
+            </button>
+            <div class="tree-label ${levelClass}" onclick="openNodeModal('${node.id}')">
+              <span>${node.title}</span>
+            </div>
+          </div>
+          ${hasSub ? `<div class="tree-children" id="children-${node.id}">${buildList(node.id, level + 1)}</div>` : ''}
+        </li>
+      `;
+    });
+    html += `</ul>`;
+    return html;
+  }
+
+  container.innerHTML = buildList('root', 1);
+}
+
+function toggleTreeBranch(nodeId, btnEl) {
+  const childDiv = document.getElementById('children-' + nodeId);
+  if (!childDiv) return;
+  const isOpen = childDiv.classList.toggle('open');
+  btnEl.textContent = isOpen ? '−' : '+';
+}
+
+function expandAllTree() {
+  document.querySelectorAll('.tree-children').forEach(el => el.classList.add('open'));
+  document.querySelectorAll('.tree-toggle:not(.leaf)').forEach(btn => btn.textContent = '−');
+}
+
+function collapseAllTree() {
+  document.querySelectorAll('.tree-children').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.tree-toggle:not(.leaf)').forEach(btn => btn.textContent = '+');
+}
+
+function zoomTree(delta) {
+  appState.treeZoom = Math.min(1.4, Math.max(0.7, +(appState.treeZoom + delta).toFixed(2)));
+  document.getElementById('tree-zoom-wrapper').style.transform = `scale(${appState.treeZoom})`;
+  document.getElementById('zoom-level').textContent = Math.round(appState.treeZoom * 100) + '%';
+}
+
+// One-tap path: Home -> Shajra -> علمِ صرف -> کلمہ -> اسم -> اسمِ معرفہ
+function openQuickPath() {
+  navigateTo('shajra');
+  const pathIds = ['ilm_sarf', 'kalma', 'ism', 'ism_marifa'];
+  pathIds.forEach(id => {
+    const childDiv = document.getElementById('children-' + id);
+    const li = document.getElementById('li-' + id);
+    if (childDiv) childDiv.classList.add('open');
+    if (li) {
+      const btn = li.querySelector('.tree-toggle');
+      if (btn && !btn.classList.contains('leaf')) btn.textContent = '−';
+    }
+  });
+  setTimeout(() => {
+    const target = document.getElementById('li-ism_marifa');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 150);
+}
+
+function openNodeById(nodeId) {
+  navigateTo('shajra');
+  openNodeModal(nodeId);
+}
+
+// Node Modal with Breadcrumb, Examples, Sub-branches & Read in Book
+function openNodeModal(nodeId) {
+  const allNodes = getAllTreeNodes();
+  const node = allNodes.find(n => n.id === nodeId);
+  if (!node) return;
+
+  // Build Breadcrumbs
+  const crumbs = [];
+  let curr = node;
+  while (curr) {
+    crumbs.unshift(curr);
+    curr = allNodes.find(n => n.id === curr.parent);
+  }
+
+  const bcEl = document.getElementById('modal-breadcrumb');
+  bcEl.innerHTML = crumbs.map((c, idx) =>
+    `<span onclick="openNodeModal('${c.id}')">${c.title}</span>${idx < crumbs.length - 1 ? ' ◀ ' : ''}`
+  ).join('');
+
+  document.getElementById('modal-node-title').textContent = node.title;
+  document.getElementById('modal-node-desc').textContent = node.description;
+
+  const exEl = document.getElementById('modal-node-examples');
+  exEl.innerHTML = `<strong>📌 مثالیں و وضاحت:</strong><ul style="padding-right:18px; margin-top:4px;">` +
+    node.examples.map(e => `<li>${e}</li>`).join('') + `</ul>`;
+
+  // Related sub-branches
+  const subNodes = allNodes.filter(n => n.parent === node.id);
+  const subWrap = document.getElementById('modal-subnodes-wrap');
+  const subList = document.getElementById('modal-subnodes-list');
+  if (subNodes.length) {
+    subWrap.style.display = 'block';
+    subList.innerHTML = subNodes.map(s => `<button class="chip" onclick="openNodeModal('${s.id}')">${s.title}</button>`).join('');
+  } else {
+    subWrap.style.display = 'none';
+  }
+
+  document.getElementById('modal-read-book-btn').onclick = () => {
+    closeNodeModal();
+    openChapterById(node.chapterId || 'ch_sarf');
+  };
+
+  document.getElementById('modal-bookmark-btn').onclick = () => {
+    addBookmark({ type: 'شجرہ شاخ', id: node.id, title: node.title, ref: node.chapterId });
+  };
+
+  document.getElementById('node-modal-backdrop').classList.add('open');
+}
+
+function closeNodeModal(e) {
+  if (!e || e.target.id === 'node-modal-backdrop') {
+    document.getElementById('node-modal-backdrop').classList.remove('open');
+  }
+}
+
+// ==================== BOOK READER ====================
+function populateChapterSelect() {
+  const sel = document.getElementById('chapter-select');
+  sel.innerHTML = DB.chapters.map(ch => `<option value="${ch.id}">${ch.title}</option>`).join('');
+}
+
+function openChapterById(chId) {
+  navigateTo('book');
+  loadChapter(chId, true);
+}
+
+function resumeReading() {
+  openChapterById(appState.currentChapterId);
+}
+
+function selectChapter(chId) {
+  loadChapter(chId, true);
+}
+
+function loadChapter(chId, trackProgress) {
+  const ch = DB.chapters.find(c => c.id === chId) || DB.chapters[0];
+  appState.currentChapterId = ch.id;
+  localStorage.setItem('uks_currentChapter', ch.id);
+
+  document.getElementById('chapter-select').value = ch.id;
+  document.getElementById('reader-article').innerHTML = ch.content;
+  document.getElementById('reader-progress-badge').textContent = `باب ${ch.number} / ${DB.chapters.length}`;
+  document.getElementById('chapter-note-input').value = appState.notes[ch.id] || '';
+
+  if (trackProgress) {
+    if (!appState.readChapters.includes(ch.id)) {
+      appState.readChapters.push(ch.id);
+      localStorage.setItem('uks_readChapters', JSON.stringify(appState.readChapters));
+    }
+    appState.recentChapters = [ch.id, ...appState.recentChapters.filter(id => id !== ch.id)].slice(0, 5);
+    localStorage.setItem('uks_recentChapters', JSON.stringify(appState.recentChapters));
+  }
+
+  updateHomeProgress();
+  renderRecentlyViewed();
+}
+
+function prevChapter() {
+  const idx = DB.chapters.findIndex(c => c.id === appState.currentChapterId);
+  if (idx > 0) loadChapter(DB.chapters[idx - 1].id, true);
+}
+
+function nextChapter() {
+  const idx = DB.chapters.findIndex(c => c.id === appState.currentChapterId);
+  if (idx < DB.chapters.length - 1) loadChapter(DB.chapters[idx + 1].id, true);
+}
+
+function updateHomeProgress() {
+  const pct = Math.round((appState.readChapters.length / DB.chapters.length) * 100);
+  document.getElementById('home-progress-text').textContent = `${pct}% مکمل`;
+  document.getElementById('home-progress-bar').style.width = `${pct}%`;
+
+  const curr = DB.chapters.find(c => c.id === appState.currentChapterId) || DB.chapters[0];
+  document.getElementById('continue-chapter-title').textContent = curr.title;
+  document.getElementById('continue-chapter-desc').textContent = curr.summary;
+}
+
+function renderRecentlyViewed() {
+  const container = document.getElementById('recently-viewed-list');
+  container.innerHTML = appState.recentChapters.map(id => {
+    const ch = DB.chapters.find(c => c.id === id);
+    return ch ? `<button class="chip" onclick="loadChapter('${ch.id}', true)">${ch.title}</button>` : '';
+  }).join('');
+}
+
+function highlightInBook() {
+  const term = document.getElementById('in-book-search').value.trim();
+  const ch = DB.chapters.find(c => c.id === appState.currentChapterId);
+  if (!ch) return;
+  if (!term) {
+    document.getElementById('reader-article').innerHTML = ch.content;
+    return;
+  }
+  const escaped = term.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const regex = new RegExp(`(${escaped})`, 'g');
+  document.getElementById('reader-article').innerHTML = ch.content.replace(regex, `<mark class="highlight-mark">$1</mark>`);
+}
+
+function clearBookHighlight() {
+  document.getElementById('in-book-search').value = '';
+  const ch = DB.chapters.find(c => c.id === appState.currentChapterId);
+  if (ch) document.getElementById('reader-article').innerHTML = ch.content;
+}
+
+function saveChapterNote() {
+  const text = document.getElementById('chapter-note-input').value;
+  appState.notes[appState.currentChapterId] = text;
+  localStorage.setItem('uks_notes', JSON.stringify(appState.notes));
+  alert('آپ کا نوٹ محفوظ کر لیا گیا ہے۔');
+}
+
+function toggleFullScreenReader() {
+  document.body.classList.toggle('fullscreen-reader');
+}
+
+// ==================== HISTORY OF URDU ====================
+function renderHistorySections() {
+  const container = document.getElementById('history-sections-container');
+  container.innerHTML = DB.historySections.map(sec => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <h3 style="color:var(--primary-green); font-size:18px;">${sec.title}</h3>
+        <span class="badge-tag badge-${sec.tagType}">${sec.tagLabel}</span>
+      </div>
+      <div style="font-size:16px;">${sec.body}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== INTERACTIVE MCQ SYSTEM ====================
+let quizState = {
+  limit: 10,
+  questions: [],
+  currentIndex: 0,
+  score: 0,
+  answered: false
+};
+
+function setQuizLimit(num) {
+  quizState.limit = num;
+  document.querySelectorAll('#quiz-setup-card .chip').forEach(c => c.classList.remove('active'));
+  if (num === 10) document.getElementById('mode-10').classList.add('active');
+  else if (num === 20) document.getElementById('mode-20').classList.add('active');
+  else document.getElementById('mode-all').classList.add('active');
+}
+
+function startQuiz() {
+  const cat = document.getElementById('mcq-category-select').value;
+  let pool = cat === 'all' ? [...DB.mcqs] : DB.mcqs.filter(m => m.category === cat);
+  if (!pool.length) pool = [...DB.mcqs];
+
+  // Shuffle
+  pool.sort(() => Math.random() - 0.5);
+  quizState.questions = pool.slice(0, quizState.limit);
+  quizState.currentIndex = 0;
+  quizState.score = 0;
+
+  document.getElementById('quiz-setup-card').style.display = 'none';
+  document.getElementById('quiz-result-card').style.display = 'none';
+  document.getElementById('quiz-active-card').style.display = 'block';
+
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const qObj = quizState.questions[quizState.currentIndex];
+  quizState.answered = false;
+
+  document.getElementById('quiz-progress-label').textContent = `سوال ${quizState.currentIndex + 1} از ${quizState.questions.length}`;
+  document.getElementById('quiz-category-badge').textContent = qObj.category;
+  document.getElementById('quiz-question-text').textContent = qObj.q;
+
+  const optsEl = document.getElementById('quiz-options-list');
+  optsEl.innerHTML = qObj.options.map((opt, idx) =>
+    `<button class="quiz-option" onclick="selectQuizOption(${idx}, this)">${opt}</button>`
+  ).join('');
+
+  document.getElementById('quiz-feedback-box').style.display = 'none';
+  document.getElementById('btn-next-question').style.display = 'none';
+}
+
+function selectQuizOption(selectedIdx, btnEl) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+
+  const qObj = quizState.questions[quizState.currentIndex];
+  const allBtns = document.querySelectorAll('#quiz-options-list .quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fbBox = document.getElementById('quiz-feedback-box');
+  const fbStatus = document.getElementById('quiz-feedback-status');
+  const fbExp = document.getElementById('quiz-feedback-explanation');
+
+  if (selectedIdx === qObj.ans) {
+    quizState.score++;
+    btnEl.classList.add('correct');
+    fbStatus.textContent = '✅ درست جواب!';
+    fbStatus.style.color = '#137A55';
+  } else {
+    btnEl.classList.add('wrong');
+    allBtns[qObj.ans].classList.add('correct');
+    fbStatus.textContent = `❌ غلط جواب! درست جواب: ${qObj.options[qObj.ans]}`;
+    fbStatus.style.color = '#C53030';
+  }
+
+  fbExp.textContent = 'وضاحت: ' + qObj.exp;
+  fbBox.style.display = 'block';
+  document.getElementById('btn-next-question').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  quizState.currentIndex++;
+  if (quizState.currentIndex < quizState.questions.length) {
+    renderQuizQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-active-card').style.display = 'none';
+  document.getElementById('quiz-result-card').style.display = 'block';
+
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.score / total) * 100);
+  document.getElementById('quiz-score-summary').textContent = `آپ کے درست جوابات: ${quizState.score} از ${total}`;
+  document.getElementById('quiz-percentage-summary').textContent = `کامیابی کا تناسب: ${pct}%`;
+}
+
+function quitQuiz() {
+  document.getElementById('quiz-active-card').style.display = 'none';
+  document.getElementById('quiz-result-card').style.display = 'none';
+  document.getElementById('quiz-setup-card').style.display = 'block';
+}
+
+function bookmarkCurrentMCQ() {
+  const qObj = quizState.questions[quizState.currentIndex];
+  if (qObj) {
+    addBookmark({ type: 'MCQ سوال', id: 'mcq_' + qObj.id, title: qObj.q, ref: qObj.category });
+  }
+}
+
+// ==================== GLOBAL SEARCH ====================
+function quickSearch(term) {
+  document.getElementById('global-search-input').value = term;
+  performGlobalSearch(term);
+}
+
+function performGlobalSearch(query) {
+  const container = document.getElementById('search-results-container');
+  const q = query.trim();
+  const allNodes = getAllTreeNodes();
+
+  const matches = allNodes.filter(n =>
+    !q || n.title.includes(q) || n.description.includes(q) || n.examples.some(e => e.includes(q))
+  );
+
+  if (!matches.length) {
+    container.innerHTML = `<div class="card">کوئی نتیجہ نہیں ملا۔ کوئی اور اردو اصطلاح تلاش کریں۔</div>`;
+    return;
+  }
+
+  container.innerHTML = matches.slice(0, 25).map(node => {
+    const ch = DB.chapters.find(c => c.id === node.chapterId);
+    const parent = allNodes.find(p => p.id === node.parent);
+    return `
+      <div class="card">
+        <div style="font-size:13px; color:var(--accent-gold); font-weight:700;">
+          ${ch ? ch.title : 'اردو کا شجرہ'} ◀ ${parent ? parent.title : 'اصل شجرہ'}
+        </div>
+        <h3 style="color:var(--primary-green); font-size:19px; margin:4px 0;">${node.title}</h3>
+        <p style="font-size:15px; color:var(--text-muted); margin-bottom:10px;">${node.description}</p>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" style="padding:6px 14px; font-size:14px;" onclick="openNodeModal('${node.id}')">🌳 شجرہ میں کھولیں</button>
+          <button class="btn-outline" style="padding:6px 14px; font-size:14px;" onclick="openChapterById('${node.chapterId}')">📖 کتاب میں پڑھیں</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== BOOKMARKS ====================
+function toggleBookmarkCurrentChapter() {
+  const ch = DB.chapters.find(c => c.id === appState.currentChapterId);
+  if (ch) addBookmark({ type: 'باب', id: ch.id, title: ch.title, ref: ch.id });
+}
+
+function addBookmark(item) {
+  if (!appState.bookmarks.some(b => b.id === item.id)) {
+    appState.bookmarks.unshift(item);
+    localStorage.setItem('uks_bookmarks', JSON.stringify(appState.bookmarks));
+    renderBookmarks();
+    alert(`"${item.title}" محفوظ شدہ فہرست میں شامل کر دیا گیا۔`);
+  } else {
+    alert('یہ پہلے سے محفوظ شدہ فہرست میں موجود ہے۔');
+  }
+}
+
+function removeBookmark(id) {
+  appState.bookmarks = appState.bookmarks.filter(b => b.id !== id);
+  localStorage.setItem('uks_bookmarks', JSON.stringify(appState.bookmarks));
+  renderBookmarks();
+}
+
+function renderBookmarks() {
+  const container = document.getElementById('bookmarks-list-container');
+  if (!appState.bookmarks.length) {
+    container.innerHTML = `<div class="card">ابھی تک کوئی باب، شاخ یا سوال محفوظ نہیں کیا گیا۔</div>`;
+    return;
+  }
+
+  container.innerHTML = appState.bookmarks.map(b => `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <span class="badge-tag badge-qadeem">${b.type}</span>
+        <strong style="font-size:17px;">${b.title}</strong>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="padding:6px 12px; font-size:13px;" onclick="openBookmarkedItem('${b.type}', '${b.id}', '${b.ref}')">کھولیں</button>
+        <button class="btn-outline" style="padding:6px 12px; font-size:13px;" onclick="removeBookmark('${b.id}')">حذف کریں</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openBookmarkedItem(type, id, ref) {
+  if (type === 'باب') openChapterById(id);
+  else if (type === 'شجرہ شاخ') openNodeById(id);
+  else navigateTo('mcqs');
+}
+
+// ==================== PURCHASE BUTTON & ADMIN CONTENT SYSTEM ====================
+function renderPurchaseCTA() {
+  const wrap = document.getElementById('purchase-cta-wrapper');
+  const urlInput = document.getElementById('admin-purchase-url');
+  if (urlInput) urlInput.value = appState.purchaseUrl;
+
+  if (appState.purchaseUrl && appState.purchaseUrl.startsWith('http')) {
+    wrap.innerHTML = `<a href="${appState.purchaseUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold">🛒 مکمل کتاب حاصل کریں</a>`;
+  } else {
+    wrap.innerHTML = `<button class="btn-gold" onclick="navigateTo('about')">🛒 مکمل کتاب حاصل کریں (لنک ترتیب دیں)</button>`;
+  }
+}
+
+function savePurchaseUrl() {
+  const val = document.getElementById('admin-purchase-url').value.trim();
+  appState.purchaseUrl = val;
+  localStorage.setItem('uks_purchaseUrl', val);
+  renderPurchaseCTA();
+  alert('خریداری کا لنک محفوظ کر لیا گیا ہے۔');
+}
+
+function populateAdminParentSelect() {
+  const sel = document.getElementById('admin-parent-node');
+  if (!sel) return;
+  sel.innerHTML = getAllTreeNodes().map(n => `<option value="${n.id}">${n.title}</option>`).join('');
+}
+
+function addCustomTreeNode() {
+  const parent = document.getElementById('admin-parent-node').value;
+  const title = document.getElementById('admin-node-title').value.trim();
+  const desc = document.getElementById('admin-node-desc').value.trim();
+  const ex = document.getElementById('admin-node-ex').value.trim();
+
+  if (!title || !desc) {
+    alert('براہِ کرم عنوان اور وضاحت درج کریں۔');
+    return;
+  }
+
+  const newNode = {
+    id: 'custom_' + Date.now(),
+    parent: parent,
+    title: title,
+    chapterId: 'ch_sarf',
+    description: desc,
+    examples: [ex || 'مثال درج نہیں کی گئی۔']
+  };
+
+  appState.customNodes.push(newNode);
+  localStorage.setItem('uks_customNodes', JSON.stringify(appState.customNodes));
+  renderMasterTree();
+  populateAdminParentSelect();
+
+  document.getElementById('admin-node-title').value = '';
+  document.getElementById('admin-node-desc').value = '';
+  document.getElementById('admin-node-ex').value = '';
+  alert('نئی شاخ کامیابی سے شجرہ میں شامل کر دی گئی ہے!');
+}
+</script>
+</body>
+</html>
